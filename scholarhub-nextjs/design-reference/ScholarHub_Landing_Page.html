@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarHub — The Academic Social Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sh-canvas: #F2EFE9;
+            --sh-surface: #FAF8F5;
+            --sh-border: #DDD6C8;
+            --sh-navy: #0F1E36;
+            --sh-gold: #D4A853;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--sh-surface);
+            color: var(--sh-navy);
+            -webkit-font-smoothing: antialiased;
+        }
+        .editorial-serif {
+            font-family: 'Fraunces', Georgia, serif;
+        }
+        h2, h3, .brand-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes pulseRing {
+            0%, 100% { transform: scale(1); opacity: 0.35; }
+            50% { transform: scale(1.16); opacity: 0.7; }
+        }
+        @keyframes barGrow {
+            0%, 100% { transform: scaleY(0.85); }
+            50% { transform: scaleY(1.08); }
+        }
+        .anim-float { animation: floatSlow 3.4s ease-in-out infinite; }
+        .anim-float-delay { animation: floatSlow 3.4s ease-in-out 1.4s infinite; }
+        .anim-ring { transform-origin: center; animation: pulseRing 2.8s ease-in-out infinite; }
+        .anim-bar { transform-origin: bottom; animation: barGrow 2.6s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-[#FAF8F5] text-[#0F1E36] min-h-screen flex flex-col">
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 flex flex-col justify-between">
+
+        <!-- 1. FOCUSED EXECUTIVE HERO & STRUCTURED ENTRY STACK -->
+        <section id="top" class="border-b border-[#DDD6C8]">
+            <!-- Top Row: Join now (Left) • Large Centered Logo • Sign in (Right) -->
+            <div class="max-w-6xl mx-auto px-5 sm:px-10 pt-6 sm:pt-8">
+                <div class="grid grid-cols-3 items-start">
+                    <div class="flex justify-start pt-2">
+                        <button type="button" onclick="openAuthModal('signup')" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#0F1E36] hover:bg-[#091324] text-white border border-[#D4A853] text-xs sm:text-sm font-extrabold shadow-xs transition">
+                            Join now
+                        </button>
+                    </div>
+
+                    <div class="flex justify-center">
+                        <a href="#top" aria-label="ScholarHub Home" class="inline-flex items-center justify-center group">
+                            <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-[2rem] bg-[#0F1E36] border-[3px] border-[#D4A853] shadow-xl flex items-center justify-center transition duration-200 group-hover:scale-105">
+                                <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M18 6L4 13L18 20L32 13L18 6Z" fill="#FAF8F5"/>
+                                    <path d="M9 16.5V23.5C9 26.2 13 28.5 18 28.5C23 28.5 27 26.2 27 23.5V16.5L18 21L9 16.5Z" fill="#D4A853"/>
+                                    <path d="M30 14.2V22" stroke="#D4A853" stroke-width="2.2" stroke-linecap="round"/>
+                                    <circle cx="30" cy="23" r="1.8" fill="#FAF8F5"/>
+                                </svg>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="flex justify-end pt-2">
+                        <button type="button" onclick="openAuthModal('login')" class="px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white hover:bg-[#F2EFE9] text-[#0F1E36] border border-[#DDD6C8] text-xs sm:text-sm font-extrabold transition">
+                            Sign in
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-2xl mx-auto px-5 sm:px-10 pt-7 pb-14 sm:pt-9 sm:pb-20 text-center space-y-6">
+                <div>
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-[#F2EFE9] border border-[#DDD6C8] text-[#0F1E36] text-[11px] font-extrabold uppercase tracking-widest">
+                        The Academic Social Network
+                    </span>
+                </div>
+
+                <h1 class="editorial-serif text-4xl sm:text-6xl font-bold tracking-tight leading-[1.08] text-[#0F1E36]">
+                    Where bright minds connect, <span class="italic underline decoration-[#D4A853] decoration-4 underline-offset-4">grow together</span>, and rise.
+                </h1>
+
+                <p class="text-sm sm:text-base text-[#0F1E36]/75 max-w-lg mx-auto leading-relaxed">
+                    Join purpose-driven academic communities, showcase your research and projects, learn through 60-second reels, and unlock opportunities built for your potential.
+                </p>
+
+                <!-- Structured Vertical Action Stack: Get the App -> Continue with Google -> Sign in -->
+                <div class="max-w-sm mx-auto pt-3 space-y-3">
+                    <button type="button" onclick="openAppInstallModal()" class="w-full py-3.5 px-6 rounded-2xl bg-[#0F1E36] hover:bg-[#091324] text-white font-extrabold text-sm flex items-center justify-center gap-2.5 border border-[#D4A853] shadow-sm transition">
+                        <i class="fa-solid fa-mobile-screen-button text-[#D4A853] text-sm"></i>
+                        <span>Get the App</span>
+                    </button>
+
+                    <button type="button" onclick="openAuthModal('signup')" class="w-full py-3.5 px-6 rounded-2xl bg-white hover:bg-[#F2EFE9] border border-[#DDD6C8] text-[#0F1E36] font-extrabold text-sm flex items-center justify-center gap-2.5 transition">
+                        <span class="w-5 h-5 rounded-full bg-[#0F1E36] text-[#D4A853] text-[10px] font-extrabold flex items-center justify-center">G</span>
+                        <span>Continue with Google</span>
+                    </button>
+
+                    <div class="flex items-center gap-3 py-1">
+                        <div class="h-px flex-1 bg-[#DDD6C8]"></div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#0F1E36]/45">or</span>
+                        <div class="h-px flex-1 bg-[#DDD6C8]"></div>
+                    </div>
+
+                    <p class="text-xs sm:text-sm font-semibold text-[#0F1E36]/75 pt-0.5">
+                        Already have an account?
+                        <button type="button" onclick="openAuthModal('login')" class="font-extrabold text-[#0F1E36] underline decoration-[#D4A853] decoration-2 underline-offset-4 hover:opacity-80 ml-1 transition">
+                            Sign in
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SPACIOUS 4-STAGE SLIDE SHOWCASE -->
+        <section id="journey-stages" class="py-20 bg-[#FAF8F5] border-b border-[#DDD6C8]">
+            <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-10">
+
+                <!-- Clean Section Header & Controls -->
+                <div class="flex items-end justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#0F1E36]/55">How It Works</span>
+                        <h2 class="editorial-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#0F1E36]">
+                            Four simple stages.
+                        </h2>
+                    </div>
+
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" onclick="slideStage(-1)" aria-label="Previous stage" class="w-11 h-11 rounded-full bg-white hover:bg-[#F2EFE9] text-[#0F1E36] border border-[#DDD6C8] flex items-center justify-center transition">
+                            <i class="fa-solid fa-arrow-left text-xs"></i>
+                        </button>
+                        <button type="button" onclick="slideStage(1)" aria-label="Next stage" class="w-11 h-11 rounded-full bg-[#0F1E36] hover:bg-[#091324] text-white border border-[#D4A853] flex items-center justify-center transition">
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Minimal Stage Tabs -->
+                <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar">
+                    <button type="button" onclick="goToStage(0)" id="stageDot-0" class="stage-dot px-4 py-2 rounded-full bg-[#0F1E36] text-[#D4A853] text-xs font-extrabold shrink-0 transition">01 • Publish</button>
+                    <button type="button" onclick="goToStage(1)" id="stageDot-1" class="stage-dot px-4 py-2 rounded-full bg-[#F2EFE9] text-[#0F1E36] text-xs font-extrabold shrink-0 transition">02 • Visibility</button>
+                    <button type="button" onclick="goToStage(2)" id="stageDot-2" class="stage-dot px-4 py-2 rounded-full bg-[#F2EFE9] text-[#0F1E36] text-xs font-extrabold shrink-0 transition">03 • Opportunities</button>
+                    <button type="button" onclick="goToStage(3)" id="stageDot-3" class="stage-dot px-4 py-2 rounded-full bg-[#F2EFE9] text-[#0F1E36] text-xs font-extrabold shrink-0 transition">04 • Recognition</button>
+                </div>
+
+                <!-- Horizontal Snap Carousel -->
+                <div id="stagesTrack" onscroll="handleStageScroll()" class="flex gap-7 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-4">
+
+                    <!-- STAGE 01: CREATE AND PUBLISH -->
+                    <article class="stage-slide snap-start shrink-0 w-[86%] sm:w-[460px] p-7 rounded-3xl bg-[#F2EFE9] border border-[#DDD6C8] flex flex-col justify-between gap-6">
+                        <div class="space-y-5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#0F1E36] text-[#D4A853] text-xs font-extrabold">01</span>
+
+                            <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#DDD6C8] bg-white">
+                                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=960&auto=format&fit=crop&q=85" alt="Student actively writing and publishing an article on her device" class="w-full h-full object-cover object-center">
+                            </div>
+
+                            <div class="space-y-2.5">
+                                <h3 class="text-xl font-extrabold text-[#0F1E36]">Create and Publish</h3>
+                                <p class="text-sm text-[#0F1E36]/75">Share your ideas and academic work across four distinct formats including <strong>Article</strong>, <strong>Project</strong>, <strong>Journey</strong>, and <strong>Opinion</strong>, or post 60-second Learn Reels.</p>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="openAuthModal('signup')" class="w-fit text-xs font-extrabold text-[#0F1E36] inline-flex items-center gap-2 hover:opacity-75 transition">
+                            <span>Start Creating</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </button>
+                    </article>
+
+                    <!-- STAGE 02: GAIN VISIBILITY -->
+                    <article class="stage-slide snap-start shrink-0 w-[86%] sm:w-[460px] p-7 rounded-3xl bg-[#0F1E36] text-white border border-[#D4A853]/70 flex flex-col justify-between gap-6">
+                        <div class="space-y-5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#D4A853] text-[#0F1E36] text-xs font-extrabold">02</span>
+
+                            <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/15 bg-[#152847]">
+                                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=960&auto=format&fit=crop&q=85" alt="Students collaborating and learning together in a community environment" class="w-full h-full object-cover object-center">
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <h3 class="text-xl font-extrabold text-white">Gain Visibility</h3>
+                                <p class="text-sm text-white/75">Collaborate within active academic communities where peers, mentors, and recruiters discover and champion your work.</p>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="openAuthModal('signup')" class="w-fit text-xs font-extrabold text-[#D4A853] inline-flex items-center gap-2 hover:opacity-80 transition">
+                            <span>Grow Your Reach</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </button>
+                    </article>
+
+                    <!-- STAGE 03: UNLOCK OPPORTUNITIES -->
+                    <article class="stage-slide snap-start shrink-0 w-[86%] sm:w-[460px] p-7 rounded-3xl bg-[#F2EFE9] border border-[#DDD6C8] flex flex-col justify-between gap-6">
+                        <div class="space-y-5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#0F1E36] text-[#D4A853] text-xs font-extrabold">03</span>
+
+                            <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#DDD6C8] bg-white">
+                                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=960&auto=format&fit=crop&q=85" alt="Scholars unlocking opportunities together" class="w-full h-full object-cover object-[50%_20%]">
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <h3 class="text-xl font-extrabold text-[#0F1E36]">Unlock Opportunities</h3>
+                                <p class="text-sm text-[#0F1E36]/75">Apply to grants, fellowships, internships, and research teams in one tap.</p>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="openAuthModal('signup')" class="w-fit text-xs font-extrabold text-[#0F1E36] inline-flex items-center gap-2 hover:opacity-75 transition">
+                            <span>Explore Opportunities</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </button>
+                    </article>
+
+                    <!-- STAGE 04: GET RECOGNIZED AND EARN -->
+                    <article class="stage-slide snap-start shrink-0 w-[86%] sm:w-[460px] p-7 rounded-3xl bg-white border border-[#DDD6C8] flex flex-col justify-between gap-6">
+                        <div class="space-y-5">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[#D4A853] text-[#0F1E36] text-xs font-extrabold">04</span>
+
+                            <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden border border-[#DDD6C8] bg-[#F2EFE9] flex items-center justify-center">
+                                <svg class="w-full h-full" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="400" height="250" fill="#F2EFE9"/>
+                                    <!-- Verified Scholar Card -->
+                                    <rect x="44" y="42" width="194" height="166" rx="22" fill="#0F1E36" stroke="#D4A853" stroke-width="2.5"/>
+                                    <!-- Gold Verification Seal -->
+                                    <circle cx="141" cy="96" r="28" fill="#D4A853"/>
+                                    <path d="M129 96L137 104L154 87" stroke="#0F1E36" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <!-- Verified Status Bars -->
+                                    <rect x="86" y="140" width="110" height="10" rx="5" fill="#FAF8F5"/>
+                                    <rect x="104" y="158" width="74" height="8" rx="4" fill="#D4A853"/>
+                                    <text x="141" y="188" text-anchor="middle" fill="#FAF8F5" fill-opacity="0.7" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="1.4">VERIFIED SCHOLAR</text>
+
+                                    <!-- Cash & ScholarCoin Reward Card -->
+                                    <rect x="206" y="68" width="152" height="122" rx="20" fill="#FAF8F5" stroke="#0F1E36" stroke-width="2.5"/>
+                                    <rect x="224" y="88" width="44" height="28" rx="8" fill="#0F1E36"/>
+                                    <text x="246" y="107" text-anchor="middle" fill="#D4A853" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800">₦</text>
+                                    <circle cx="326" cy="102" r="14" fill="#D4A853"/>
+                                    <text x="326" y="106" text-anchor="middle" fill="#0F1E36" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800">★</text>
+                                    <text x="224" y="142" fill="#0F1E36" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800">+₦45,000</text>
+                                    <text x="224" y="160" fill="#0F1E36" fill-opacity="0.65" font-family="Inter, sans-serif" font-size="10" font-weight="700">ScholarCoin Payout</text>
+                                    <rect x="224" y="170" width="96" height="6" rx="3" fill="#D4A853"/>
+                                </svg>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <h3 class="text-xl font-extrabold text-[#0F1E36]">Get Recognized and Earn</h3>
+                                <p class="text-sm text-[#0F1E36]/75">Receive peer endorsements, ScholarCoin gifts, and monthly creator rewards.</p>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="openAuthModal('signup')" class="w-fit text-xs font-extrabold text-[#0F1E36] inline-flex items-center gap-2 hover:opacity-75 transition">
+                            <span>Start Earning</span>
+                            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                        </button>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. CORE EXPERIENCE LIST WITH BESPOKE ANIMATED REPRESENTATIONS -->
+        <section class="py-20 bg-[#FAF8F5]">
+            <div class="max-w-6xl mx-auto px-5 sm:px-10 space-y-10">
+                <div class="max-w-xl space-y-2">
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#0F1E36]/55">Built For Growth</span>
+                    <h2 class="editorial-serif text-3xl sm:text-4xl font-bold text-[#0F1E36]">
+                        Everything your academic journey needs.
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- 1. Proof-of-Work Feed -->
+                    <div class="p-6 rounded-3xl bg-[#F2EFE9] border border-[#DDD6C8] flex flex-col justify-between gap-5">
+                        <div class="h-32 w-full rounded-2xl bg-[#FAF8F5] border border-[#DDD6C8] flex items-center justify-center overflow-hidden">
+                            <svg class="w-36 h-24" viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="26" y="16" width="84" height="68" rx="12" fill="#0F1E36" class="anim-float"/>
+                                <rect x="38" y="30" width="42" height="5" rx="2.5" fill="#D4A853" class="anim-float"/>
+                                <rect x="38" y="42" width="58" height="4" rx="2" fill="#FAF8F5" fill-opacity="0.6" class="anim-float"/>
+                                <rect x="38" y="52" width="48" height="4" rx="2" fill="#FAF8F5" fill-opacity="0.4" class="anim-float"/>
+                                <g class="anim-float-delay">
+                                    <circle cx="114" cy="34" r="16" fill="#D4A853" stroke="#FAF8F5" stroke-width="3"/>
+                                    <path d="M107 34L112 39L121 29" stroke="#0F1E36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 class="text-base font-extrabold text-[#0F1E36]">Proof-of-Work Feed</h3>
+                            <p class="text-xs text-[#0F1E36]/75 leading-relaxed">Publish structured articles, research summaries, and real projects.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Learn Reels -->
+                    <div class="p-6 rounded-3xl bg-[#F2EFE9] border border-[#DDD6C8] flex flex-col justify-between gap-5">
+                        <div class="h-32 w-full rounded-2xl bg-[#FAF8F5] border border-[#DDD6C8] flex items-center justify-center overflow-hidden">
+                            <svg class="w-36 h-24" viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="52" y="10" width="56" height="80" rx="14" fill="#0F1E36" stroke="#D4A853" stroke-width="2"/>
+                                <circle cx="80" cy="46" r="16" fill="#D4A853" fill-opacity="0.22" class="anim-ring"/>
+                                <circle cx="80" cy="46" r="12" fill="#D4A853"/>
+                                <path d="M77 41L86 46L77 51V41Z" fill="#0F1E36"/>
+                                <rect x="64" y="72" width="6" height="8" rx="3" fill="#D4A853" class="anim-bar"/>
+                                <rect x="74" y="68" width="6" height="12" rx="3" fill="#FAF8F5" class="anim-bar" style="animation-delay:0.3s"/>
+                                <rect x="84" y="70" width="6" height="10" rx="3" fill="#D4A853" class="anim-bar" style="animation-delay:0.6s"/>
+                                <rect x="94" y="73" width="6" height="7" rx="3" fill="#FAF8F5" class="anim-bar" style="animation-delay:0.9s"/>
+                            </svg>
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 class="text-base font-extrabold text-[#0F1E36]">Learn Reels</h3>
+                            <p class="text-xs text-[#0F1E36]/75 leading-relaxed">Master complex concepts in 60 seconds from peers and lecturers.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Communities -->
+                    <div class="p-6 rounded-3xl bg-[#F2EFE9] border border-[#DDD6C8] flex flex-col justify-between gap-5">
+                        <div class="h-32 w-full rounded-2xl bg-[#FAF8F5] border border-[#DDD6C8] flex items-center justify-center overflow-hidden">
+                            <svg class="w-36 h-24" viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="80" y1="50" x2="40" y2="28" stroke="#0F1E36" stroke-width="2" stroke-dasharray="3 3"/>
+                                <line x1="80" y1="50" x2="122" y2="30" stroke="#0F1E36" stroke-width="2" stroke-dasharray="3 3"/>
+                                <line x1="80" y1="50" x2="44" y2="74" stroke="#0F1E36" stroke-width="2" stroke-dasharray="3 3"/>
+                                <line x1="80" y1="50" x2="120" y2="72" stroke="#0F1E36" stroke-width="2" stroke-dasharray="3 3"/>
+                                <circle cx="80" cy="50" r="20" fill="#D4A853" fill-opacity="0.25" class="anim-ring"/>
+                                <circle cx="80" cy="50" r="14" fill="#0F1E36" stroke="#D4A853" stroke-width="2.5"/>
+                                <circle cx="80" cy="50" r="4" fill="#D4A853"/>
+                                <circle cx="40" cy="28" r="8" fill="#D4A853" class="anim-float"/>
+                                <circle cx="122" cy="30" r="8" fill="#0F1E36" class="anim-float-delay"/>
+                                <circle cx="44" cy="74" r="8" fill="#0F1E36" class="anim-float-delay"/>
+                                <circle cx="120" cy="72" r="8" fill="#D4A853" class="anim-float"/>
+                            </svg>
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 class="text-base font-extrabold text-[#0F1E36]">Communities</h3>
+                            <p class="text-xs text-[#0F1E36]/75 leading-relaxed">Build lasting connections in topic-based study hubs, peer reviews, and office hours.</p>
+                        </div>
+                    </div>
+
+                    <!-- 4. Grants & Rewards -->
+                    <div class="p-6 rounded-3xl bg-[#F2EFE9] border border-[#DDD6C8] flex flex-col justify-between gap-5">
+                        <div class="h-32 w-full rounded-2xl bg-[#FAF8F5] border border-[#DDD6C8] flex items-center justify-center overflow-hidden">
+                            <svg class="w-36 h-24" viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <g class="anim-float">
+                                    <path d="M62 24H98V42C98 52 90 60 80 60C70 60 62 52 62 42V24Z" fill="#D4A853"/>
+                                    <path d="M62 28H52C52 38 56 44 62 44" stroke="#0F1E36" stroke-width="2.5" stroke-linecap="round"/>
+                                    <path d="M98 28H108C108 38 104 44 98 44" stroke="#0F1E36" stroke-width="2.5" stroke-linecap="round"/>
+                                    <rect x="76" y="60" width="8" height="12" fill="#0F1E36"/>
+                                    <rect x="64" y="72" width="32" height="8" rx="4" fill="#0F1E36"/>
+                                </g>
+                                <circle cx="42" cy="30" r="8" fill="#0F1E36" stroke="#D4A853" stroke-width="2" class="anim-float-delay"/>
+                                <text x="42" y="33" text-anchor="middle" fill="#D4A853" font-size="9" font-weight="800">₦</text>
+                                <circle cx="118" cy="34" r="8" fill="#0F1E36" stroke="#D4A853" stroke-width="2" class="anim-float"/>
+                                <text x="118" y="37" text-anchor="middle" fill="#D4A853" font-size="9" font-weight="800">★</text>
+                            </svg>
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 class="text-base font-extrabold text-[#0F1E36]">Grants &amp; Rewards</h3>
+                            <p class="text-xs text-[#0F1E36]/75 leading-relaxed">Access verified scholarships, internships, and withdrawable gifts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SIMPLE CLOSING CTA -->
+        <section class="py-16 bg-[#0F1E36] text-white border-t border-[#D4A853]">
+            <div class="max-w-5xl mx-auto px-5 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+                <h2 class="editorial-serif text-2xl sm:text-3xl font-bold">
+                    Turn your ambition into <span class="italic text-[#D4A853]">lasting impact</span> on The Academic Social Network.
+                </h2>
+                <button type="button" onclick="openAppInstallModal()" class="px-7 py-3.5 rounded-2xl bg-[#D4A853] hover:brightness-105 text-[#0F1E36] font-extrabold text-sm shrink-0 transition">
+                    Get the App
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="py-7 px-5 sm:px-10 border-t border-[#DDD6C8] bg-[#FAF8F5]">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs font-medium text-[#0F1E36]/65">
+            <button type="button" onclick="openInfoModal('about')" class="hover:text-[#0F1E36] hover:underline transition">About</button>
+            <button type="button" onclick="openInfoModal('help')" class="hover:text-[#0F1E36] hover:underline transition">Help Center</button>
+            <button type="button" onclick="openInfoModal('terms')" class="hover:text-[#0F1E36] hover:underline transition">Terms of Service</button>
+            <button type="button" onclick="openInfoModal('privacy')" class="hover:text-[#0F1E36] hover:underline transition">Privacy Policy</button>
+            <span class="text-[#0F1E36]/40">•</span>
+            <span class="font-bold text-[#0F1E36]">© 2026 ScholarHub</span>
+        </div>
+    </footer>
+
+    <!-- ==================== INFO & LEGAL DOCUMENT MODAL ==================== -->
+    <div id="infoDocModal" onclick="closeInfoModal()" class="hidden fixed inset-0 z-50 bg-[#091324]/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div onclick="event.stopPropagation()" class="bg-[#FAF8F5] w-full max-w-2xl rounded-t-3xl sm:rounded-3xl border border-[#DDD6C8] shadow-2xl flex flex-col max-h-[88vh] overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-white border-b border-[#DDD6C8] flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-[#0F1E36] border border-[#D4A853] flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 6L4 13L18 20L32 13L18 6Z" fill="#FAF8F5"/>
+                            <path d="M9 16.5V23.5C9 26.2 13 28.5 18 28.5C23 28.5 27 26.2 27 23.5V16.5L18 21L9 16.5Z" fill="#D4A853"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 id="infoDocTitle" class="text-base font-extrabold text-[#0F1E36]">About ScholarHub</h3>
+                        <p id="infoDocSubtitle" class="text-[11px] font-semibold text-[#0F1E36]/60">Platform Overview &amp; Mission</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeInfoModal()" aria-label="Close document" class="w-9 h-9 rounded-xl bg-[#F2EFE9] hover:bg-[#E6E0D4] text-[#0F1E36] flex items-center justify-center text-xs transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Quick Switcher Tabs -->
+            <div class="px-6 py-2.5 bg-[#F2EFE9] border-b border-[#DDD6C8] flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <button type="button" onclick="openInfoModal('about')" id="docTab-about" class="doc-tab px-3.5 py-1.5 rounded-full text-xs font-extrabold transition shrink-0">About</button>
+                <button type="button" onclick="openInfoModal('help')" id="docTab-help" class="doc-tab px-3.5 py-1.5 rounded-full text-xs font-extrabold transition shrink-0">Help Center</button>
+                <button type="button" onclick="openInfoModal('terms')" id="docTab-terms" class="doc-tab px-3.5 py-1.5 rounded-full text-xs font-extrabold transition shrink-0">Terms of Service</button>
+                <button type="button" onclick="openInfoModal('privacy')" id="docTab-privacy" class="doc-tab px-3.5 py-1.5 rounded-full text-xs font-extrabold transition shrink-0">Privacy Policy</button>
+            </div>
+
+            <!-- Scrollable Document Body -->
+            <div id="infoDocBody" class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-[#0F1E36]/85 leading-relaxed"></div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-3.5 bg-white border-t border-[#DDD6C8] flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-[#0F1E36]/55">Effective Date: January 1, 2026</span>
+                <button type="button" onclick="closeInfoModal()" class="px-5 py-2 rounded-xl bg-[#0F1E36] text-white border border-[#D4A853] text-xs font-extrabold hover:bg-[#091324] transition">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== AUTH MODAL ==================== -->
+    <div id="authModal" onclick="closeAuthModal()" class="hidden fixed inset-0 z-50 bg-[#091324]/65 flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="bg-[#FAF8F5] w-full max-w-md rounded-3xl border border-[#DDD6C8] p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="authModalTitle" class="text-lg font-extrabold text-[#0F1E36]">Create your account</h3>
+                <button type="button" onclick="closeAuthModal()" class="w-8 h-8 rounded-xl bg-[#F2EFE9] flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAuthSubmit(event)" class="space-y-3 text-xs">
+                <div id="modalSignupExtras" class="space-y-3">
+                    <input type="text" id="modalNameInput" required placeholder="Full name" class="w-full px-4 py-3 rounded-xl bg-white border border-[#DDD6C8] font-semibold">
+                    <select class="w-full px-4 py-3 rounded-xl bg-white border border-[#DDD6C8] font-semibold">
+                        <option>Student</option>
+                        <option>Lecturer / Mentor</option>
+                        <option>Skill Learner</option>
+                        <option>Organisation</option>
+                    </select>
+                </div>
+                <input type="text" required placeholder="Email or @username" class="w-full px-4 py-3 rounded-xl bg-white border border-[#DDD6C8] font-semibold">
+                <input type="password" required placeholder="Password" class="w-full px-4 py-3 rounded-xl bg-white border border-[#DDD6C8] font-semibold">
+                <button type="submit" id="authModalSubmit" class="w-full py-3.5 rounded-xl bg-[#0F1E36] text-white border border-[#D4A853] font-extrabold text-sm">
+                    Continue
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== GET THE APP MODAL ==================== -->
+    <div id="appInstallModal" onclick="closeAppInstallModal()" class="hidden fixed inset-0 z-50 bg-[#091324]/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="bg-[#FAF8F5] w-full max-w-md rounded-3xl border border-[#DDD6C8] p-6 shadow-2xl space-y-5 text-center">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#0F1E36]/60">Mobile &amp; Web App</span>
+                <button type="button" onclick="closeAppInstallModal()" class="w-8 h-8 rounded-xl bg-[#F2EFE9] flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="w-14 h-14 rounded-2xl bg-[#0F1E36] border-2 border-[#D4A853] mx-auto flex items-center justify-center shadow-md">
+                <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 6L4 13L18 20L32 13L18 6Z" fill="#FAF8F5"/>
+                    <path d="M9 16.5V23.5C9 26.2 13 28.5 18 28.5C23 28.5 27 26.2 27 23.5V16.5L18 21L9 16.5Z" fill="#D4A853"/>
+                </svg>
+            </div>
+
+            <div class="space-y-1.5">
+                <h3 class="editorial-serif text-2xl font-bold text-[#0F1E36]">Take ScholarHub everywhere.</h3>
+                <p class="text-xs text-[#0F1E36]/75 max-w-xs mx-auto leading-relaxed">
+                    Install ScholarHub on iOS, Android, or launch directly in your browser.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 text-left text-xs">
+                <button type="button" onclick="closeAppInstallModal(); showToast('iOS App Store link ready!');" class="p-3.5 rounded-2xl bg-[#0F1E36] text-white border border-[#D4A853] flex items-center gap-3 hover:bg-[#091324] transition">
+                    <i class="fa-brands fa-apple text-xl text-[#D4A853]"></i>
+                    <div>
+                        <div class="text-[10px] text-white/70">Download on the</div>
+                        <div class="font-extrabold">App Store</div>
+                    </div>
+                </button>
+                <button type="button" onclick="closeAppInstallModal(); showToast('Google Play Store link ready!');" class="p-3.5 rounded-2xl bg-[#0F1E36] text-white border border-[#D4A853] flex items-center gap-3 hover:bg-[#091324] transition">
+                    <i class="fa-brands fa-google-play text-lg text-[#D4A853]"></i>
+                    <div>
+                        <div class="text-[10px] text-white/70">Get it on</div>
+                        <div class="font-extrabold">Google Play</div>
+                    </div>
+                </button>
+            </div>
+
+            <button type="button" onclick="closeAppInstallModal(); openAuthModal('signup');" class="w-full py-3 rounded-xl bg-white hover:bg-[#F2EFE9] border border-[#DDD6C8] text-xs font-extrabold text-[#0F1E36] transition">
+                Or continue on Web Browser →
+            </button>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-xl bg-[#0F1E36] text-white border border-[#D4A853] text-xs font-extrabold shadow-xl"></div>
+
+<script>
+let activeAuthMode = 'signup';
+
+function openAppInstallModal() {
+    document.getElementById('appInstallModal').classList.remove('hidden');
+}
+
+function closeAppInstallModal() {
+    document.getElementById('appInstallModal').classList.add('hidden');
+}
+
+function openAuthModal(mode) {
+    activeAuthMode = mode;
+    const isSignup = mode === 'signup';
+    document.getElementById('authModalTitle').textContent = isSignup ? 'Create your account' : 'Sign in to ScholarHub';
+    document.getElementById('modalSignupExtras').classList.toggle('hidden', !isSignup);
+    document.getElementById('modalNameInput').required = isSignup;
+    document.getElementById('authModalSubmit').textContent = isSignup ? 'Continue' : 'Sign in';
+    document.getElementById('authModal').classList.remove('hidden');
+}
+
+function closeAuthModal() {
+    document.getElementById('authModal').classList.add('hidden');
+}
+
+function handleAuthSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('modalNameInput')?.value.trim();
+    closeAuthModal();
+    showToast(activeAuthMode === 'signup' ? `Welcome to ScholarHub${name ? ', ' + name : ''}!` : 'Welcome back!');
+}
+
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(window._t);
+    window._t = setTimeout(() => t.classList.add('hidden'), 2600);
+}
+
+let activeSlideIdx = 0;
+
+function updateStageDots(idx) {
+    activeSlideIdx = idx;
+    document.querySelectorAll('.stage-dot').forEach((dot, i) => {
+        dot.className = i === idx
+            ? 'stage-dot px-4 py-2 rounded-full bg-[#0F1E36] text-[#D4A853] text-xs font-extrabold shrink-0 transition'
+            : 'stage-dot px-4 py-2 rounded-full bg-[#F2EFE9] text-[#0F1E36] text-xs font-extrabold shrink-0 transition';
+    });
+}
+
+function goToStage(idx) {
+    const track = document.getElementById('stagesTrack');
+    const slides = track?.querySelectorAll('.stage-slide');
+    if (!track || !slides || !slides[idx]) return;
+    track.scrollTo({ left: slides[idx].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+    updateStageDots(idx);
+}
+
+function slideStage(dir) {
+    const next = Math.max(0, Math.min(3, activeSlideIdx + dir));
+    goToStage(next);
+}
+
+function handleStageScroll() {
+    const track = document.getElementById('stagesTrack');
+    const slides = track?.querySelectorAll('.stage-slide');
+    if (!track || !slides) return;
+    let closest = 0;
+    let minDiff = Infinity;
+    slides.forEach((slide, i) => {
+        const diff = Math.abs((slide.offsetLeft - track.offsetLeft) - track.scrollLeft);
+        if (diff < minDiff) {
+            minDiff = diff;
+            closest = i;
+        }
+    });
+    if (closest !== activeSlideIdx) updateStageDots(closest);
+}
+
+const INFO_DOCS = {
+    about: {
+        title: 'About ScholarHub',
+        subtitle: 'The Academic Social Network • Community, Proof-of-Work & Opportunities',
+        html: `
+            <div class="p-4 rounded-2xl bg-[#0F1E36] text-white border border-[#D4A853]/60 space-y-1.5">
+                <div class="text-[10px] font-extrabold uppercase tracking-widest text-[#D4A853]">Our Mission</div>
+                <p class="text-sm font-semibold leading-relaxed text-white/95">
+                    ScholarHub is the academic social network where bright minds connect, grow together, and turn everyday academic effort into enduring professional achievement.
+                </p>
+            </div>
+            <div class="space-y-2">
+                <h4 class="text-sm font-extrabold text-[#0F1E36]">1. Who ScholarHub Serves</h4>
+                <p>Built for <strong>Students</strong>, <strong>Lecturers &amp; Mentors</strong>, <strong>Skill Learners</strong>, and <strong>Organisations</strong> (research labs, scholarship foundations, and hiring teams) seeking merit-based collaboration.</p>
+            </div>
+            <div class="space-y-2">
+                <h4 class="text-sm font-extrabold text-[#0F1E36]">2. Core Ecosystem Pillars</h4>
+                <ul class="space-y-2 pl-4 list-disc marker:text-[#D4A853]">
+                    <li><strong>Academic Communities:</strong> Topic-focused study groups, peer critique rooms, and 15-minute mentorship office hours.</li>
+                    <li><strong>Proof-of-Work Publications:</strong> Structured Articles, Projects, Journeys, and peer-reviewed Opinions tagged across 18+ academic and career disciplines.</li>
+                    <li><strong>60-Second Learn Reels:</strong> Bite-sized visual explanations that simplify technical, scientific, and practical concepts.</li>
+                    <li><strong>Opportunities &amp; Creator Appreciation:</strong> Direct access to grants, internships, and fellowships alongside ScholarCoin peer gifting.</li>
+                </ul>
+            </div>
+        `
+    },
+    help: {
+        title: 'ScholarHub Help Center',
+        subtitle: 'Guides for Account Setup, Publishing, Verification & Rewards',
+        html: `
+            <div class="space-y-3">
+                <div class="p-4 rounded-2xl bg-white border border-[#DDD6C8] space-y-1">
+                    <div class="font-extrabold text-[#0F1E36]">How do I curate my academic feed &amp; communities?</div>
+                    <p class="text-xs text-[#0F1E36]/75">During onboarding, select at least <strong>3 interest topics</strong> (such as Artificial Intelligence, Scholarship, Mathematics &amp; Data, or Startup) to connect with scholars and mentors in your field.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-[#DDD6C8] space-y-1">
+                    <div class="font-extrabold text-[#0F1E36]">How does Identity Verification work?</div>
+                    <p class="text-xs text-[#0F1E36]/75">Navigate to <strong>Profile → Verify ID</strong> and upload a valid government-issued ID. Once your legal name, date of birth, and portrait match, your verified scholar checkmark activates.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white border border-[#DDD6C8] space-y-1">
+                    <div class="font-extrabold text-[#0F1E36]">How do ScholarCoins and Creator Payouts work?</div>
+                    <p class="text-xs text-[#0F1E36]/75">Readers can send appreciation gifts (1 ScholarCoin = ₦10) on helpful articles, projects, and Learn Reels. Creators can withdraw accumulated earnings once their balance reaches <strong>₦2,000</strong>.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-[#F2EFE9] border border-[#DDD6C8] flex items-center justify-between gap-3">
+                    <div>
+                        <div class="font-extrabold text-[#0F1E36]">Need direct support?</div>
+                        <div class="text-xs text-[#0F1E36]/70">Reach our Academic Support Desk at <strong>support@scholarhub.edu</strong></div>
+                    </div>
+                    <button type="button" onclick="closeInfoModal(); openAuthModal('login');" class="px-3.5 py-2 rounded-xl bg-[#0F1E36] text-white text-xs font-extrabold shrink-0">Sign In</button>
+                </div>
+            </div>
+        `
+    },
+    terms: {
+        title: 'Terms of Service',
+        subtitle: 'ScholarHub Community Standards, Intellectual Property & Wallet Terms',
+        html: `
+            <div class="space-y-4">
+                <div class="space-y-1.5">
+                    <h4 class="text-sm font-extrabold text-[#0F1E36]">1. Acceptance &amp; Eligibility</h4>
+                    <p>By creating an account or accessing ScholarHub, you agree to abide by these Terms of Service. Accounts must accurately represent an individual student, educator, independent learner, or authorized organisation.</p>
+                </div>
+                <div class="space-y-1.5">
+                    <h4 class="text-sm font-extrabold text-[#0F1E36]">2. Academic Integrity &amp; Content Ownership</h4>
+                    <p>You retain full intellectual property rights over the articles, research summaries, code repositories, and Learn Reels you publish on ScholarHub. Plagiarism, fabricated research data, impersonation, or harassment will result in content removal and account suspension.</p>
+                </div>
+                <div class="space-y-1.5">
+                    <h4 class="text-sm font-extrabold text-[#0F1E36]">3. Opportunities, Grants &amp; Third-Party Listings</h4>
+                    <p>Scholarships, internships, and fellowships listed on ScholarHub are submitted by verified partner organisations. Applicants must submit truthful academic credentials and portfolio milestones.</p>
+                </div>
+                <div class="space-y-1.5">
+                    <h4 class="text-sm font-extrabold text-[#0F1E36]">4. ScholarCoins &amp; Creator Rewards</h4>
+                    <p>ScholarCoins are digital appreciation tokens used to support educators and creators on the platform. Withdrawable creator earnings are subject to identity verification and a minimum payout threshold of ₦2,000.</p>
+                </div>
+            </div>
+        `
+    },
+    privacy: {
+        title: 'Privacy Policy',
+        subtitle: 'How ScholarHub Protects Your Academic Data & Identity',
+        html: `
+            <div class="space-y-4">
+                <div class="space-y-1.5">
+                    <h4 class="text-sm font-extrabold text-[#0F1E36]">1. Information We Collect</h4>
+                    <p>We collect account registration details (name, username, academic institution or organisation, role, and selected interest topics), your published portfolio items, and optional verification documents submitted for badge authentication.</p>
+                </div>
+                <div class="space-y-1.5">
+                    <h4 class="text-sm font-extrabold text-[#0F1E36]">2. How We Use Your Data</h4>
+                    <ul class="space-y-1.5 pl-4 list-disc marker:text-[#D4A853]">
+                        <li>Personalize your topic feed, study communities, Learn Reels, and relevant grant or internship recommendations.</li>
+                        <li>Display your chosen Proof-of-Work portfolio to peers, mentors, and recruiters.</li>
+                        <li>Process ScholarCoin transactions, creator rewards, and account security checks.</li>
+                    </ul>
+                </div>
+                <div class="space-y-1.5">
+                    <h4 class="text-sm font-extrabold text-[#0F1E36]">3. Identity Document Protection</h4>
+                    <p>Government-issued IDs uploaded for Identity Verification are encrypted in transit and used strictly to confirm name, date of birth, and portrait authenticity. We never sell personal or academic data to third-party advertisers.</p>
+                </div>
+                <div class="space-y-1.5">
+                    <h4 class="text-sm font-extrabold text-[#0F1E36]">4. Your Privacy Controls</h4>
+                    <p>You can edit your profile visibility, hide your wallet balance, block unwanted accounts, or request permanent account and data deletion anytime via <strong>Settings</strong> or <strong>privacy@scholarhub.edu</strong>.</p>
+                </div>
+            </div>
+        `
+    }
+};
+
+function openInfoModal(docKey) {
+    const doc = INFO_DOCS[docKey] || INFO_DOCS.about;
+    document.getElementById('infoDocTitle').textContent = doc.title;
+    document.getElementById('infoDocSubtitle').textContent = doc.subtitle;
+    document.getElementById('infoDocBody').innerHTML = doc.html;
+
+    document.querySelectorAll('.doc-tab').forEach(btn => {
+        const active = btn.id === `docTab-${docKey}`;
+        btn.className = active
+            ? 'doc-tab px-3.5 py-1.5 rounded-full bg-[#0F1E36] text-[#D4A853] text-xs font-extrabold transition shrink-0'
+            : 'doc-tab px-3.5 py-1.5 rounded-full bg-white text-[#0F1E36] border border-[#DDD6C8] hover:border-[#0F1E36] text-xs font-extrabold transition shrink-0';
+    });
+
+    document.getElementById('infoDocModal').classList.remove('hidden');
+}
+
+function closeInfoModal() {
+    document.getElementById('infoDocModal').classList.add('hidden');
+}
+</script>
+</body>
+</html>
