@@ -125,7 +125,7 @@ export function Signup({ initialMode = 'signup' }) {
   const [usernameStatus, setUsernameStatus] = useState({ state: '', msg: '' })
   const [emailStatus, setEmailStatus] = useState({ state: '', msg: '' })
   const [loading, setLoading] = useState(false)
-  const [checkingSession, setCheckingSession] = useState(true)
+  const [checkingSession, setCheckingSession] = useState(typeof window !== 'undefined' && !!localStorage.getItem('token'))
   const [error, setError] = useState('')
   const [successMsg, setSuccessMsg] = useState('')
   const [googleBtnWidth, setGoogleBtnWidth] = useState(400)
@@ -1379,3 +1379,4 @@ export function Signup({ initialMode = 'signup' }) {
 }
 
 export default Signup
+
