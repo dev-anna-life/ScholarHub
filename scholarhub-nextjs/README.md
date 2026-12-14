@@ -12,3 +12,5 @@ Set Vercel Root Directory for `scholarhub-web` to `scholarhub-nextjs`.
 - `npm run build` - Build production bundle
 - `npm run start` - Start production server
 - `npm run lint` - Run Next.js ESLint checks
+
+Run from monorepo root: `npm run dev:web` and `npm run build:web`.

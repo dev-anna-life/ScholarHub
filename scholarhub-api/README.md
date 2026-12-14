@@ -12,3 +12,5 @@ Set Vercel Root Directory for `scholarhub-api` to `scholarhub-api`.
 - `npm run build` - Build production API bundle
 - `npm run start` - Start production API server
 - `npm run postinstall` - Generate Prisma client
+
+Run from monorepo root: `npm run dev:api` and `npm run build:api`.
