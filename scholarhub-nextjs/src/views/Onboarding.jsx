@@ -154,7 +154,7 @@ export default function Onboarding() {
                       </div>
                     </button>
                   )
-                })}
+                 })}
               </div>
             </div>
 
