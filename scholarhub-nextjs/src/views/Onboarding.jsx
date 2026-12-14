@@ -127,7 +127,6 @@ export default function Onboarding() {
           className="min-h-screen flex flex-col justify-between px-6 sm:px-8 py-8"
           style={{ backgroundColor: '#FAF8F5' }}
         >
-          <div>
           
           <div className="flex flex-col items-center text-center pt-2 pb-6">
             <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0F1E36] via-[#173056] to-[#0E6B6B] border border-[#D4A853]/60 shadow-md flex items-center justify-center mb-3">
@@ -343,7 +342,6 @@ export default function Onboarding() {
                 <>Complete Setup <FiArrowRight size={16} /></>
               )}
             </button>
-          </div>
 
         </section>
       </div>
