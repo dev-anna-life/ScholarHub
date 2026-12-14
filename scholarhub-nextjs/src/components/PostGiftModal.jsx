@@ -66,7 +66,7 @@ export default function PostGiftModal({ post, isOpen, onClose }) {
         window.dispatchEvent(new CustomEvent('postGifted', { detail: { postId: post.id || post._id, giftId: gift.id } }))
       }
 
-      setStatusMsg({ text: `🎁 Awarded ${gift.name} reaction to ${authorName}! (+${gift.price} coins)`, type: 'success' })
+      setStatusMsg({ text: `Awarded ${gift.name} reaction to ${authorName}! (+${gift.price} coins)`, type: 'success' })
       setTimeout(() => {
         setStatusMsg({ text: '', type: '' })
         onClose()
@@ -106,7 +106,7 @@ export default function PostGiftModal({ post, isOpen, onClose }) {
         await sendCoins(username, amount)
       }
 
-      setStatusMsg({ text: `💰 Sent ${amount} coins to ${authorName}!`, type: 'success' })
+      setStatusMsg({ text: `Sent ${amount} coins to ${authorName}!`, type: 'success' })
       setTimeout(() => {
         setStatusMsg({ text: '', type: '' })
         setCustomCoins('')
@@ -226,7 +226,7 @@ export default function PostGiftModal({ post, isOpen, onClose }) {
                 disabled={loadingId === 'custom' || !customCoins}
                 className="w-full py-3 bg-primary text-white rounded-2xl text-sm font-bold hover:opacity-90 transition flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer shadow-md"
               >
-                {loadingId === 'custom' ? 'Sending...' : 'Send Coins 🎁'}
+                {loadingId === 'custom' ? 'Sending...' : <>Send Coins <FiGift size={14} className="ml-1" /></>}
               </button>
             </div>
           )}

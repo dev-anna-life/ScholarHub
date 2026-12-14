@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { updateSchool, getMe } from "../api/auth"
 import { resolveSchoolName } from '../data/schoolAliases'
-import { FiBookOpen, FiArrowRight } from "react-icons/fi"
+import { FiBookOpen, FiArrowRight, FiZap, FiRocket } from "react-icons/fi"
 import { scholarTrackOptions, skillCategories, skillLevels, countryList } from './Signup'
 import { ScholarCrest } from "../components/ScholarCrest"
 
@@ -184,7 +184,7 @@ export default function Onboarding() {
                       </div>
                     </button>
                   )
-                 })}
+                  })}
               </div>
             </div>
 
@@ -249,7 +249,7 @@ export default function Onboarding() {
             {scholarTrack === 'dual' && (
               <div className="space-y-3.5 pt-3 border-t border-[#E2DCD0]">
                 <div className="px-4 py-3 rounded-xl border border-[#D4A853]/40 bg-[#FDF4E3] text-[#9A6715] text-xs">
-                  ⚡ Dual-Track is locked to <strong>University Students</strong> to combine degree studies with Skill Guilds!
+                  <FiZap size={14} className="mr-1" /> Dual-Track is locked to <strong>University Students</strong> to combine degree studies with Skill Guilds!
                 </div>
 
                 <div>
@@ -303,7 +303,7 @@ export default function Onboarding() {
             {scholarTrack === 'pro_skill' && (
               <div className="space-y-3.5 pt-3 border-t border-[#E2DCD0]">
                 <div className="px-4 py-3 rounded-xl border border-[#0284C7]/40 bg-[#E6F3F2] text-[#0B5858] text-xs">
-                  🚀 No school or university required! Focus purely on practical skills, projects, and peer reviews.
+                  <FiRocket size={14} className="mr-1" /> No school or university required! Focus purely on practical skills, projects, and peer reviews.
                 </div>
 
                 <div>
