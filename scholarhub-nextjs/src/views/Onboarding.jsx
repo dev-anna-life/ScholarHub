@@ -29,12 +29,42 @@ export default function Onboarding() {
   const [userData, setUserData] = useState(null)
 
   useEffect(() => {
-    getMe().then(res => {
-      setUserData(res.data.user)
-    }).catch(() => {
-      router.push('/login')
-    })
-  }, [router])
+    const token = localStorage.getItem('token')
+    if (!token) {
+      // No token: show form immediately, no backend check needed
+      setUserData({})
+      return
+    }
+
+    let cancelled = false
+    const timeout = setTimeout(() => {
+      if (!cancelled) {
+        // Backend not responding: show form anyway instead of hanging
+        setUserData({})
+      }
+    }, 5000)
+
+    getMe()
+      .then(res => {
+        if (!cancelled && res.data?.user) {
+          setUserData(res.data.user)
+        } else if (!cancelled) {
+          setUserData({})
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          // Invalid token: show form instead of hanging
+          localStorage.removeItem('token')
+          setUserData({})
+        }
+      })
+
+    return () => {
+      cancelled = true
+      clearTimeout(timeout)
+    }
+  }, [])
 
   const handleBlurSchool = () => {
     if (schoolQuery) {
