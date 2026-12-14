@@ -1,20 +1,12 @@
 'use client'
 /* eslint-disable no-unused-vars */
-import { useState, useEffect, useRef } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { updateSchool, getMe, requestSchool, searchSchools } from "../api/auth"
-import { courses } from '../data/courses'
-import { faculties, departmentsByFaculty } from '../data/faculties'
+import { updateSchool, getMe } from "../api/auth"
 import { resolveSchoolName } from '../data/schoolAliases'
-import { FiBookOpen, FiCheck, FiArrowRight, FiSearch, FiAward, FiCode, FiZap, FiGlobe } from "react-icons/fi"
-import { getCountryFromState } from '../data/schools'
+import { FiBookOpen, FiArrowRight } from "react-icons/fi"
 import { scholarTrackOptions, skillCategories, skillLevels, countryList } from './Signup'
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
-}
+import { ScholarCrest } from "../components/ScholarCrest"
 
 const levels = ['High School', 'University']
 
@@ -24,7 +16,6 @@ export default function Onboarding() {
   const [level, setLevel] = useState('University')
   const [country, setCountry] = useState('Nigeria')
   const [course, setCourse] = useState('')
-  const [track, setTrack] = useState('Science')
   const [school, setSchool] = useState('')
   const [faculty, setFaculty] = useState('')
   const [department, setDepartment] = useState('')
@@ -33,8 +24,6 @@ export default function Onboarding() {
   const [skillLevel, setSkillLevel] = useState(skillLevels[1])
 
   const [schoolQuery, setSchoolQuery] = useState('')
-  const [showDropdown, setShowDropdown] = useState(false)
-  const [schoolSuggestions, setSchoolSuggestions] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [userData, setUserData] = useState(null)
@@ -46,14 +35,6 @@ export default function Onboarding() {
       router.push('/login')
     })
   }, [router])
-
-  useEffect(() => {
-    if (!country) return
-    const lvlKey = (level || 'University').toLowerCase() === 'high school' ? 'secondary' : 'university'
-    searchSchools(country, lvlKey, schoolQuery, state)
-      .then(res => setSchoolSuggestions(res.data?.schools || []))
-      .catch(() => setSchoolSuggestions([]))
-  }, [schoolQuery, country, level, state])
 
   const handleBlurSchool = () => {
     if (schoolQuery) {
@@ -67,7 +48,7 @@ export default function Onboarding() {
     ? Boolean(skillDomain)
     : scholarTrack === 'dual'
     ? Boolean(country && state && school && department && skillDomain)
-    : Boolean(level && country && state && school && (level === 'High School' ? track : department))
+    : Boolean(level && country && state && school && department)
 
   const handleSubmit = async () => {
     if (!canSubmit || loading) return
@@ -81,7 +62,6 @@ export default function Onboarding() {
         country,
         school: finalSchool,
         course,
-        track,
         state,
         faculty: faculty || 'General Faculty',
         department: department || 'General Studies',
