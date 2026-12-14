@@ -98,26 +98,55 @@ export default function Onboarding() {
   }
 
   if (!userData) {
-    return <div className="min-h-screen bg-gray-50 dark:bg-zinc-900 flex items-center justify-center"><div className="w-8 h-8 border-2 border-[#008751] border-t-transparent rounded-full animate-spin" /></div>
+    return (
+      <div className="auth-page min-h-screen flex items-center justify-center" style={{ backgroundColor: '#F2EFE9' }}>
+        <div className="flex flex-col items-center gap-3">
+          <ScholarCrest size={56} />
+          <p className="text-sm font-semibold" style={{ color: '#0F1E36' }}>Checking session...</p>
+        </div>
+      </div>
+    )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-zinc-900 flex items-center justify-center p-4 py-8">
-      <motion.div className="w-full max-w-lg" initial="hidden" animate="visible" variants={fadeUp}>
-        <div className="bg-white dark:bg-zinc-800 rounded-3xl shadow-xl border border-gray-100 dark:border-zinc-700 overflow-hidden">
+    <div className="auth-page min-h-screen" style={{ backgroundColor: '#F2EFE9', color: '#0F1E36' }}>
+      <div
+        className="app-shell flex flex-col justify-between overflow-x-hidden"
+        style={{
+          maxWidth: '480px',
+          margin: '0 auto',
+          minHeight: '100vh',
+          backgroundColor: '#FAF8F5',
+          position: 'relative',
+          boxShadow: '0 8px 44px rgba(15, 30, 54, 0.09)',
+          borderLeft: '1px solid #E2DCD0',
+          borderRight: '1px solid #E2DCD0',
+        }}
+      >
+        <section
+          className="min-h-screen flex flex-col justify-between px-6 sm:px-8 py-8"
+          style={{ backgroundColor: '#FAF8F5' }}
+        >
+          <div>
           
-          <div className="bg-gradient-to-br from-[#008751] to-[#006b40] px-8 py-8 text-center text-white">
-            <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-3">
+          <div className="flex flex-col items-center text-center pt-2 pb-6">
+            <div className="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-[#0F1E36] via-[#173056] to-[#0E6B6B] border border-[#D4A853]/60 shadow-md flex items-center justify-center mb-3">
               <FiBookOpen size={24} className="text-white" />
             </div>
-            <h1 className="text-2xl font-extrabold mb-1">Welcome to ScholarHub!</h1>
-            <p className="text-white/80 text-xs font-medium">Configure your global scholar profile</p>
+            <h1 className="text-2xl font-extrabold tracking-tight brand-font" style={{ color: '#0F1E36' }}>
+              Welcome to ScholarHub!
+            </h1>
+            <p className="text-xs text-slate-600 mt-1.5 leading-relaxed" style={{ color: '#64748B' }}>
+              Configure your global scholar profile
+            </p>
           </div>
 
-          <div className="p-6 space-y-5">
+          <div className="space-y-3.5 pt-3 border-t border-[#E2DCD0]">
             {/* TRACK SELECTOR */}
             <div>
-              <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2">Select Your Scholar Track</label>
+              <label className="block text-xs font-bold text-slate-600 mb-2" style={{ color: '#334155' }}>
+                Select Your Scholar Track
+              </label>
               <div className="space-y-2">
                 {scholarTrackOptions.map(t => {
                   const Icon = t.icon
@@ -130,19 +159,19 @@ export default function Onboarding() {
                         setScholarTrack(t.id)
                         if (t.id === 'dual') setLevel('University')
                       }}
-                      className={`w-full text-left p-3 rounded-2xl border transition-all flex items-start gap-3 ${isSelected ? 'border-[#008751] bg-[#008751]/5 dark:bg-[#008751]/10 ring-2 ring-[#008751]/30' : 'border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800'}`}
+                      className={`w-full text-left p-3 rounded-2xl border transition-all flex items-start gap-3 ${isSelected ? 'border-[#0F1E36] bg-[#F1EDE4]' : 'border-[#E2DCD0] bg-[#FAF8F5]'}`}
                     >
-                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 ${isSelected ? 'bg-[#008751] text-white' : 'bg-gray-100 dark:bg-zinc-700 text-gray-600 dark:text-gray-300'}`}>
+                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 ${isSelected ? 'bg-[#0F1E36] text-white' : 'bg-[#F1EDE4] text-[#334155]'}`}>
                         <Icon size={16} />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-xs font-bold text-dark dark:text-white truncate">{t.title}</p>
-                          <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${isSelected ? 'bg-[#008751] text-white' : 'bg-gray-100 dark:bg-zinc-700 text-gray-500'}`}>
+                          <p className="text-xs font-bold text-[#0F1E36] truncate">{t.title}</p>
+                          <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${isSelected ? 'bg-[#0F1E36] text-white border-[#D4A853]/50' : 'bg-[#F1EDE4] text-[#64748B] border-transparent'}`}>
                             {t.badge}
                           </span>
                         </div>
-                        <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">{t.desc}</p>
+                        <p className="text-[11px] text-[#64748B] mt-0.5">{t.desc}</p>
                       </div>
                     </button>
                   )
@@ -152,13 +181,16 @@ export default function Onboarding() {
 
             {/* ACADEMIC SCHOLAR FIELDS */}
             {scholarTrack === 'academic' && (
-              <div className="space-y-3.5 pt-3 border-t border-gray-100 dark:border-zinc-700">
+              <div className="space-y-3.5 pt-3 border-t border-[#E2DCD0]">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">Education Level</label>
+                  <label className="block text-xs font-bold text-slate-600 mb-1.5" style={{ color: '#334155' }}>
+                    Education Level
+                  </label>
                   <div className="grid grid-cols-2 gap-2">
                     {levels.map(l => (
                       <button key={l} type="button" onClick={() => setLevel(l)}
-                        className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all ${level === l ? 'bg-[#008751] text-white border-[#008751]' : 'border-gray-200 dark:border-zinc-700 text-gray-700 dark:text-gray-300'}`}>
+                        className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all ${level === l ? 'bg-[#0F1E36] text-white border-[#0F1E36]' : 'border-[#E2DCD0] text-[#334155] bg-[#FAF8F5]'}`}
+                      >
                         {l}
                       </button>
                     ))}
@@ -166,103 +198,124 @@ export default function Onboarding() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Country</label>
+                  <label className="block text-xs font-bold text-slate-600 mb-1" style={{ color: '#334155' }}>
+                    Country
+                  </label>
                   <select value={country} onChange={e => setCountry(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs font-semibold text-dark dark:text-white">
+                    className="w-full px-4 py-3 rounded-xl border border-[#E2DCD0] bg-[#FAF8F5] text-xs font-semibold text-[#0F1E36] transition focus:border-[#0E6B6B]">
                     {countryList.map(c => <option key={c.name} value={c.name}>{c.flag} {c.name}</option>)}
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">State / Region</label>
+                  <label className="block text-xs font-bold text-slate-600 mb-1" style={{ color: '#334155' }}>
+                    State / Region
+                  </label>
                   <input type="text" value={state} onChange={e => setState(e.target.value)}
-                    placeholder="State or region..." className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-zinc-700 text-xs bg-white dark:bg-zinc-800 text-dark dark:text-white" />
+                    placeholder="State or region..." className="w-full px-4 py-3 rounded-xl border border-[#E2DCD0] bg-[#FAF8F5] text-[#0F1E36] transition focus:border-[#0E6B6B]" />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">
+                  <label className="block text-xs font-bold text-slate-600 mb-1" style={{ color: '#334155' }}>
                     {level === 'High School' ? 'High School Name' : 'University Name'}
                   </label>
                   <input type="text" value={schoolQuery} onChange={e => { setSchoolQuery(e.target.value); setSchool(e.target.value) }}
                     onBlur={handleBlurSchool}
-                    placeholder="Type school name or acronym (e.g. ESUT, MIT)..." className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-zinc-700 text-xs bg-white dark:bg-zinc-800 text-dark dark:text-white" />
+                    placeholder="Type school name or acronym (e.g. ESUT, MIT)..." className="w-full px-4 py-3 rounded-xl border border-[#E2DCD0] bg-[#FAF8F5] text-[#0F1E36] transition focus:border-[#0E6B6B]" />
                 </div>
 
                 {level === 'University' && (
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Department / Major</label>
+                    <label className="block text-xs font-bold text-slate-600 mb-1" style={{ color: '#334155' }}>
+                      Department / Major
+                    </label>
                     <input type="text" value={department} onChange={e => setDepartment(e.target.value)}
-                      placeholder="Type your department (e.g. Computer Science)..." className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-zinc-700 text-xs bg-white dark:bg-zinc-800 text-dark dark:text-white" />
+                      placeholder="Type your department (e.g. Computer Science)..." className="w-full px-4 py-3 rounded-xl border border-[#E2DCD0] bg-[#FAF8F5] text-[#0F1E36] transition focus:border-[#0E6B6B]" />
                   </div>
                 )}
               </div>
             )}
 
-            {/* DUAL TRACK FIELDS (UNIVERSITY ONLY) */}
+            {/* DUAL TRACK FIELDS */}
             {scholarTrack === 'dual' && (
-              <div className="space-y-3.5 pt-3 border-t border-gray-100 dark:border-zinc-700">
-                <div className="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-xl p-2.5 text-xs text-emerald-800 dark:text-emerald-300">
+              <div className="space-y-3.5 pt-3 border-t border-[#E2DCD0]">
+                <div className="px-4 py-3 rounded-xl border border-[#D4A853]/40 bg-[#FDF4E3] text-[#9A6715] text-xs">
                   ⚡ Dual-Track is locked to <strong>University Students</strong> to combine degree studies with Skill Guilds!
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Country</label>
+                  <label className="block text-xs font-bold text-slate-600 mb-1" style={{ color: '#334155' }}>
+                    Country
+                  </label>
                   <select value={country} onChange={e => setCountry(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs font-semibold text-dark dark:text-white">
+                    className="w-full px-4 py-3 rounded-xl border border-[#E2DCD0] bg-[#FAF8F5] text-xs font-semibold text-[#0F1E36] transition focus:border-[#0E6B6B]">
                     {countryList.map(c => <option key={c.name} value={c.name}>{c.flag} {c.name}</option>)}
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">State / Region</label>
+                  <label className="block text-xs font-bold text-slate-600 mb-1" style={{ color: '#334155' }}>
+                    State / Region
+                  </label>
                   <input type="text" value={state} onChange={e => setState(e.target.value)}
-                    placeholder="State or region..." className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-zinc-700 text-xs bg-white dark:bg-zinc-800 text-dark dark:text-white" />
+                    placeholder="State or region..." className="w-full px-4 py-3 rounded-xl border border-[#E2DCD0] bg-[#FAF8F5] text-[#0F1E36] transition focus:border-[#0E6B6B]" />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">University Name</label>
+                  <label className="block text-xs font-bold text-slate-600 mb-1" style={{ color: '#334155' }}>
+                    University Name
+                  </label>
                   <input type="text" value={schoolQuery} onChange={e => { setSchoolQuery(e.target.value); setSchool(e.target.value) }}
                     onBlur={handleBlurSchool}
-                    placeholder="Type university or acronym (e.g. ESUT, UNILAG, MIT)..." className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-zinc-700 text-xs bg-white dark:bg-zinc-800 text-dark dark:text-white" />
+                    placeholder="Type university or acronym (e.g. ESUT, UNILAG, MIT)..." className="w-full px-4 py-3 rounded-xl border border-[#E2DCD0] bg-[#FAF8F5] text-[#0F1E36] transition focus:border-[#0E6B6B]" />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Department / Major</label>
+                  <label className="block text-xs font-bold text-slate-600 mb-1" style={{ color: '#334155' }}>
+                    Department / Major
+                  </label>
                   <input type="text" value={department} onChange={e => setDepartment(e.target.value)}
-                    placeholder="Type your department (e.g. Computer Science)..." className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-zinc-700 text-xs bg-white dark:bg-zinc-800 text-dark dark:text-white" />
+                    placeholder="Type your department (e.g. Computer Science)..." className="w-full px-4 py-3 rounded-xl border border-[#E2DCD0] bg-[#FAF8F5] text-[#0F1E36] transition focus:border-[#0E6B6B]" />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Primary Skill Guild</label>
+                  <label className="block text-xs font-bold text-slate-600 mb-1" style={{ color: '#334155' }}>
+                    Primary Skill Guild
+                  </label>
                   <select value={skillDomain} onChange={e => setSkillDomain(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs font-bold text-dark dark:text-white">
+                    className="w-full px-4 py-3 rounded-xl border border-[#E2DCD0] bg-[#FAF8F5] text-xs font-bold text-[#0F1E36] transition focus:border-[#0E6B6B]">
                     {skillCategories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
                   </select>
                 </div>
               </div>
             )}
 
-            {/* PRO SKILL SCHOLAR FIELDS (NO SCHOOL) */}
+            {/* PRO SKILL SCHOLAR FIELDS */}
             {scholarTrack === 'pro_skill' && (
-              <div className="space-y-3.5 pt-3 border-t border-gray-100 dark:border-zinc-700">
-                <div className="bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-xl p-2.5 text-xs text-blue-800 dark:text-blue-300">
+              <div className="space-y-3.5 pt-3 border-t border-[#E2DCD0]">
+                <div className="px-4 py-3 rounded-xl border border-[#0284C7]/40 bg-[#E6F3F2] text-[#0B5858] text-xs">
                   🚀 No school or university required! Focus purely on practical skills, projects, and peer reviews.
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">Primary Skill Domain</label>
+                  <label className="block text-xs font-bold text-slate-600 mb-1.5" style={{ color: '#334155' }}>
+                    Primary Skill Domain
+                  </label>
                   <select value={skillDomain} onChange={e => setSkillDomain(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-xs font-bold text-dark dark:text-white">
+                    className="w-full px-4 py-3 rounded-xl border border-[#E2DCD0] bg-[#FAF8F5] text-xs font-bold text-[#0F1E36] transition focus:border-[#0E6B6B]">
                     {skillCategories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">Skill Experience Level</label>
+                  <label className="block text-xs font-bold text-slate-600 mb-1.5" style={{ color: '#334155' }}>
+                    Skill Experience Level
+                  </label>
                   <div className="grid grid-cols-3 gap-2">
                     {skillLevels.map(lvl => (
                       <button key={lvl} type="button" onClick={() => setSkillLevel(lvl)}
-                        className={`py-2 px-1 rounded-xl border text-[11px] font-bold text-center transition-all ${skillLevel === lvl ? 'bg-[#008751] text-white border-[#008751]' : 'border-gray-200 dark:border-zinc-700 text-gray-600 dark:text-gray-300'}`}>
+                        className={`py-2 px-1 rounded-xl border text-[11px] font-bold text-center transition-all ${skillLevel === lvl ? 'bg-[#0F1E36] text-white border-[#0F1E36]' : 'border-[#E2DCD0] text-[#64748B] bg-[#FAF8F5]'}`}
+                      >
                         {lvl.split('/')[0]}
                       </button>
                     ))}
@@ -271,11 +324,19 @@ export default function Onboarding() {
               </div>
             )}
 
-            {error && <p className="text-red-500 text-xs text-center">{error}</p>}
+            {error && (
+              <p className="text-xs font-semibold text-center" style={{ color: '#C25934' }}>
+                {error}
+              </p>
+            )}
 
             <button onClick={handleSubmit} disabled={!canSubmit || loading}
-              className="w-full px-5 py-3 rounded-2xl text-xs font-bold text-white transition-all flex items-center justify-center gap-2"
-              style={{ backgroundColor: canSubmit && !loading ? '#008751' : '#ccc' }}>
+              className="w-full py-3.5 rounded-xl font-bold text-base transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+              style={{
+                backgroundColor: canSubmit && !loading ? '#0F1E36' : '#E2DCD0',
+                color: canSubmit && !loading ? '#FFFFFF' : '#64748B',
+              }}
+            >
               {loading ? (
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
               ) : (
@@ -284,8 +345,8 @@ export default function Onboarding() {
             </button>
           </div>
 
-        </div>
-      </motion.div>
+        </section>
+      </div>
     </div>
   )
 }
