@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect, useRef, useCallback } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { FiSearch, FiBell, FiHeart, FiMessageCircle, FiShare2, FiPlus, FiTrendingUp, FiBookmark, FiSend, FiCamera, FiRefreshCw, FiImage, FiVideo, FiUsers, FiInbox, FiHome, FiCheck, FiGift, FiThumbsUp, FiCompass, FiZap, FiStar, FiAward, FiBookOpen, FiX, FiChevronLeft, FiChevronRight } from "react-icons/fi"
+import { FiSearch, FiBell, FiHeart, FiMessageCircle, FiShare2, FiPlus, FiTrendingUp, FiBookmark, FiSend, FiCamera, FiRefreshCw, FiImage, FiVideo, FiUsers, FiInbox, FiHome, FiCheck, FiGift, FiThumbsUp, FiCompass, FiZap, FiStar, FiAward, FiBookOpen, FiX, FiChevronLeft, FiChevronRight, FiFilm } from "react-icons/fi"
 import { useRouter } from 'next/navigation'
 import { createPost, getPosts, getUserPosts, likePost, getComments, addComment, getNotifications, markNotificationsRead, getLeaderboard, followUser, getMyCommunities, getCommunities, savePost, getSavedPosts, getMe } from '../api/auth'
 import SOSButton from '../components/SOSButton'
@@ -1066,7 +1066,7 @@ function Home() {
                         </button>
                         <button onClick={() => { setActiveTab('clips'); setActiveCommunity(null); }}
                             className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition whitespace-nowrap flex-shrink-0 flex items-center gap-1.5 ${activeTab === 'clips' ? 'bg-gradient-to-r from-amber-500 via-primary to-emerald-500 text-white shadow-md' : 'text-dark font-bold hover:bg-gray-100'}`}>
-                            <span>📹 Clips</span>
+                            <span><FiVideo size={12} className="mr-1" /> Clips</span>
                         </button>
                         {userCommunities.filter(c => c.type !== 'general' && c.type !== 'department').map(c => {
                             const cId = c.id || c._id
@@ -1318,8 +1318,8 @@ function Home() {
                                                         className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 font-bold px-2 py-0.5 rounded-full text-[10px] cursor-help shadow-xs whitespace-nowrap"
                                                     >
                                                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
-                                                        <span className="hidden sm:inline">🟢 Verified Source</span>
-                                                        <span className="sm:hidden">🟢 Verified</span>
+                                                        <span className="hidden sm:inline">Verified Source</span>
+                                                        <span className="sm:hidden">Verified</span>
                                                     </span>
                                                 ) : (
                                                     <span
@@ -1327,8 +1327,8 @@ function Home() {
                                                         className="inline-flex items-center gap-1 bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 font-medium px-2 py-0.5 rounded-full text-[10px] cursor-help whitespace-nowrap"
                                                     >
                                                         <span className="w-1.5 h-1.5 rounded-full bg-amber-500 flex-shrink-0" />
-                                                        <span className="hidden sm:inline">🟡 Unverified Source</span>
-                                                        <span className="sm:hidden">🟡 Unverified</span>
+                                                        <span className="hidden sm:inline">Unverified Source</span>
+                                                        <span className="sm:hidden">Unverified</span>
                                                     </span>
                                                 )}
                                                 {post.trending && (
@@ -1346,7 +1346,7 @@ function Home() {
                                         </h3>
                                         {post.citationSource && (
                                             <p className="text-[11px] text-gray-500 dark:text-gray-400 italic mb-1.5 flex items-center gap-1">
-                                                <span className="font-semibold not-italic text-gray-700 dark:text-gray-300">📖 Citation:</span>
+                                                <span className="font-semibold not-italic text-gray-700 dark:text-gray-300"><FiBookOpen size={12} className="mr-1" /> Citation:</span>
                                                 <span>{post.citationSource}</span>
                                             </p>
                                         )}
@@ -1516,7 +1516,7 @@ function Home() {
                             className="bg-white rounded-2xl p-5 md:p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
                             <div className="flex items-center justify-between mb-5">
                                 <h2 className="text-lg font-extrabold text-dark">Create Post</h2>
-                                <button onClick={() => setShowCreatePost(false)} className="text-gray-400 hover:text-dark text-xl leading-none">&times;</button>
+                                <button onClick={() => setShowCreatePost(false)} className="text-gray-400 hover:text-dark text-xl leading-none"><FiX size={16} /></button>
                             </div>
                             <div className="space-y-3">
                                 <input type="text" placeholder="Post title"
@@ -1573,8 +1573,7 @@ function Home() {
                                                 className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 hover:bg-red-600 active:scale-90 text-white rounded-full text-xs flex items-center justify-center cursor-pointer shadow-md font-bold transition"
                                                 title="Remove image"
                                             >
-                                                ✕
-                                            </button>
+                                                <FiX size={16} /></button>
                                         </div>
                                     )}
                                     {postVideo && (
@@ -1592,8 +1591,7 @@ function Home() {
                                                 className="w-5 h-5 ml-1 bg-red-500 hover:bg-red-600 active:scale-90 text-white rounded-full text-xs flex items-center justify-center cursor-pointer shadow-xs font-bold transition flex-shrink-0"
                                                 title="Remove video"
                                             >
-                                                ✕
-                                            </button>
+                                                <FiX size={16} /></button>
                                         </div>
                                     )}
                                 </div>
@@ -1807,3 +1805,4 @@ function Home() {
 }
 
 export default Home
+
