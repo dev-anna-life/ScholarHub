@@ -161,6 +161,7 @@ export function Signup({ initialMode = 'signup' }) {
           setAuthenticatedUser(res.data.user)
           localStorage.setItem('user', JSON.stringify(res.data.user))
           setStep(4)
+          router.push('/feed')
         }
       })
       .catch(() => {
