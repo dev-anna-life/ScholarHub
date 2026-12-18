@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 /* eslint-disable no-unused-vars */
 import { useEffect, useState, useRef } from "react"
 import {
@@ -76,16 +76,16 @@ export const scholarTrackOptions = [
 ]
 
 export const countryList = [
-  { name: 'Nigeria', shortName: 'Nigeria', code: '+234', flag: '🇳🇬' },
-  { name: 'Ghana', shortName: 'Ghana', code: '+233', flag: '🇬🇭' },
-  { name: 'Kenya', shortName: 'Kenya', code: '+254', flag: '🇰🇪' },
-  { name: 'South Africa', shortName: 'South Africa', code: '+27', flag: '🇿🇦' },
-  { name: 'Egypt', shortName: 'Egypt', code: '+20', flag: '🇪🇬' },
-  { name: 'United Kingdom', shortName: 'United Kingdom', code: '+44', flag: '🇬🇧' },
-  { name: 'United States', shortName: 'United States', code: '+1', flag: '🇺🇸' },
-  { name: 'Canada', shortName: 'Canada', code: '+1', flag: '🇨🇦' },
-  { name: 'Germany', shortName: 'Germany', code: '+49', flag: '🇩🇪' },
-  { name: 'India', shortName: 'India', code: '+91', flag: '🇮🇳' },
+  { name: 'Nigeria', shortName: 'Nigeria', code: '+234', flag: 'ðŸ‡³ðŸ‡¬' },
+  { name: 'Ghana', shortName: 'Ghana', code: '+233', flag: 'ðŸ‡¬ðŸ‡­' },
+  { name: 'Kenya', shortName: 'Kenya', code: '+254', flag: 'ðŸ‡°ðŸ‡ª' },
+  { name: 'South Africa', shortName: 'South Africa', code: '+27', flag: 'ðŸ‡¿ðŸ‡¦' },
+  { name: 'Egypt', shortName: 'Egypt', code: '+20', flag: 'ðŸ‡ªðŸ‡¬' },
+  { name: 'United Kingdom', shortName: 'United Kingdom', code: '+44', flag: 'ðŸ‡¬ðŸ‡§' },
+  { name: 'United States', shortName: 'United States', code: '+1', flag: 'ðŸ‡ºðŸ‡¸' },
+  { name: 'Canada', shortName: 'Canada', code: '+1', flag: 'ðŸ‡¨ðŸ‡¦' },
+  { name: 'Germany', shortName: 'Germany', code: '+49', flag: 'ðŸ‡©ðŸ‡ª' },
+  { name: 'India', shortName: 'India', code: '+91', flag: 'ðŸ‡®ðŸ‡³' },
 ]
 
 export function Signup({ initialMode = 'signup' }) {
@@ -336,7 +336,7 @@ export function Signup({ initialMode = 'signup' }) {
     }
 
     setStep(2)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    router.push(" /feed\)
   }
 
   const handleSendOTPAndContinue = async () => {
@@ -372,7 +372,7 @@ export function Signup({ initialMode = 'signup' }) {
       setOtpTimer(60)
       setSuccessMsg(`A 6-digit verification code was sent to ${form.email.trim()}.`)
       setStep(3)
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      router.push(" /feed\)
     } catch (err) {
       setError(err.response?.data?.message || 'Could not send verification email. Please check your email address.')
     } finally {
@@ -441,7 +441,7 @@ export function Signup({ initialMode = 'signup' }) {
       window.dispatchEvent(new Event('userStateChange'))
       setAuthenticatedUser(res.data.user)
       setStep(4)
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      router.push(" /feed\)
     } catch (err) {
       setError(err.response?.data?.message || 'Verification failed. Check the 6-digit code and try again.')
     } finally {
@@ -467,7 +467,7 @@ export function Signup({ initialMode = 'signup' }) {
       window.dispatchEvent(new Event('userStateChange'))
       setAuthenticatedUser(res.data.user)
       setStep(4)
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      router.push(" /feed\)
     } catch (err) {
       setError(err.response?.data?.message || 'Invalid credentials. You must sign up before logging in.')
     } finally {
@@ -1275,7 +1275,7 @@ export function Signup({ initialMode = 'signup' }) {
                   {authenticatedUser.name}
                 </h2>
                 <p className="text-sm font-medium mt-1" style={{ color: '#64748B' }}>
-                  @{authenticatedUser.username} · {authenticatedUser.email}
+                  @{authenticatedUser.username} Â· {authenticatedUser.email}
                 </p>
               </div>
 
