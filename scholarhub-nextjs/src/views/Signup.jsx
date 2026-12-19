@@ -359,8 +359,9 @@ export function Signup({ initialMode = 'signup' }) {
         localStorage.setItem('user', JSON.stringify(updated))
         window.dispatchEvent(new Event('userStateChange'))
         setStep(4)
-      } catch (err) {
-        setError(err.response?.data?.message || 'Could not save your topics. Please try again.')
+      router.push('/feed')
+    } catch (err) {
+      setError(err.response?.data?.message || 'Could not save your topics. Please try again.')
       } finally {
         setLoading(false)
       }
