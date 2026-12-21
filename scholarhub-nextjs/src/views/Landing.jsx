@@ -195,7 +195,11 @@ function Landing() {
                       localStorage.setItem("token", res.data.token)
                       localStorage.setItem("user", JSON.stringify(res.data.user))
                       window.dispatchEvent(new Event("userStateChange"))
-                      router.push("/signup")
+                      if (res.data?.isNewUser) {
+                        router.push("/signup?step=topics")
+                      } else {
+                        router.replace("/feed")
+                      }
                     } catch (err) {
                       setGoogleError(err.response?.data?.message || "Google sign-in failed. Please try again.")
                     }

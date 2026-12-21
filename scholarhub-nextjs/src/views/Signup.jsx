@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 /* eslint-disable no-unused-vars */
 import { useEffect, useState, useRef } from "react"
 import {
@@ -11,10 +11,7 @@ import {
   FiEye,
   FiEyeOff,
   FiMail,
-  FiLogOut,
-  FiShield,
-  FiRefreshCw,
-  FiHome
+  FiRefreshCw
 } from "react-icons/fi"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
@@ -76,22 +73,22 @@ export const scholarTrackOptions = [
 ]
 
 export const countryList = [
-  { name: 'Nigeria', shortName: 'Nigeria', code: '+234', flag: 'ðŸ‡³ðŸ‡¬' },
-  { name: 'Ghana', shortName: 'Ghana', code: '+233', flag: 'ðŸ‡¬ðŸ‡­' },
-  { name: 'Kenya', shortName: 'Kenya', code: '+254', flag: 'ðŸ‡°ðŸ‡ª' },
-  { name: 'South Africa', shortName: 'South Africa', code: '+27', flag: 'ðŸ‡¿ðŸ‡¦' },
-  { name: 'Egypt', shortName: 'Egypt', code: '+20', flag: 'ðŸ‡ªðŸ‡¬' },
-  { name: 'United Kingdom', shortName: 'United Kingdom', code: '+44', flag: 'ðŸ‡¬ðŸ‡§' },
-  { name: 'United States', shortName: 'United States', code: '+1', flag: 'ðŸ‡ºðŸ‡¸' },
-  { name: 'Canada', shortName: 'Canada', code: '+1', flag: 'ðŸ‡¨ðŸ‡¦' },
-  { name: 'Germany', shortName: 'Germany', code: '+49', flag: 'ðŸ‡©ðŸ‡ª' },
-  { name: 'India', shortName: 'India', code: '+91', flag: 'ðŸ‡®ðŸ‡³' },
+  { name: 'Nigeria', shortName: 'Nigeria', code: '+234', flag: '🇳🇬' },
+  { name: 'Ghana', shortName: 'Ghana', code: '+233', flag: '🇬🇭' },
+  { name: 'Kenya', shortName: 'Kenya', code: '+254', flag: '🇰🇪' },
+  { name: 'South Africa', shortName: 'South Africa', code: '+27', flag: '🇿🇦' },
+  { name: 'Egypt', shortName: 'Egypt', code: '+20', flag: '🇪🇬' },
+  { name: 'United Kingdom', shortName: 'United Kingdom', code: '+44', flag: '🇬🇧' },
+  { name: 'United States', shortName: 'United States', code: '+1', flag: '🇺🇸' },
+  { name: 'Canada', shortName: 'Canada', code: '+1', flag: '🇨🇦' },
+  { name: 'Germany', shortName: 'Germany', code: '+49', flag: '🇩🇪' },
+  { name: 'India', shortName: 'India', code: '+91', flag: '🇮🇳' },
 ]
 
 export function Signup({ initialMode = 'signup' }) {
   const router = useRouter()
   const [authMode, setAuthMode] = useState(initialMode) // 'signup' | 'login'
-  const [step, setStep] = useState(1) // 1: form, 2: topics, 3: OTP verification, 4: verified session
+  const [step, setStep] = useState(1) // 1: form, 2: topics, 3: OTP verification
   const [selectedRole, setSelectedRole] = useState('Student')
   const [showPassword, setShowPassword] = useState(false)
   const [showLoginPassword, setShowLoginPassword] = useState(false)
@@ -120,7 +117,6 @@ export function Signup({ initialMode = 'signup' }) {
   const [otpCode, setOtpCode] = useState('')
   const [otpTimer, setOtpTimer] = useState(60)
   const [isGoogleNewUser, setIsGoogleNewUser] = useState(false)
-  const [authenticatedUser, setAuthenticatedUser] = useState(null)
 
   const [usernameStatus, setUsernameStatus] = useState({ state: '', msg: '' })
   const [emailStatus, setEmailStatus] = useState({ state: '', msg: '' })
@@ -149,6 +145,7 @@ export function Signup({ initialMode = 'signup' }) {
     if (roleParam && ['Student', 'Non-Student / Pro', 'Organisation'].includes(roleParam)) {
       setSelectedRole(roleParam)
     }
+    const wantsTopics = params.get('step') === 'topics'
 
     const token = localStorage.getItem('token')
     if (!token) {
@@ -158,18 +155,24 @@ export function Signup({ initialMode = 'signup' }) {
     getMe()
       .then(res => {
         if (res.data?.user) {
-          setAuthenticatedUser(res.data.user)
           localStorage.setItem('user', JSON.stringify(res.data.user))
-          setStep(4)
-          router.push('/feed')
+          if (wantsTopics) {
+            setIsGoogleNewUser(true)
+            setStep(2)
+            setCheckingSession(false)
+          } else {
+            router.replace('/feed')
+          }
+        } else {
+          setCheckingSession(false)
         }
       })
       .catch(() => {
         localStorage.removeItem('token')
         localStorage.removeItem('user')
+        setCheckingSession(false)
       })
-      .finally(() => setCheckingSession(false))
-  }, [])
+  }, [router])
 
   // OTP countdown timer
   useEffect(() => {
@@ -337,7 +340,7 @@ export function Signup({ initialMode = 'signup' }) {
     }
 
     setStep(2)
-    router.push(" /feed\)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   const handleSendOTPAndContinue = async () => {
@@ -354,14 +357,14 @@ export function Signup({ initialMode = 'signup' }) {
     if (isGoogleNewUser) {
       try {
         const res = await updateProfile({ interests: form.interests })
-        const updated = res.data?.user || authenticatedUser
-        setAuthenticatedUser(updated)
-        localStorage.setItem('user', JSON.stringify(updated))
+        const updated = res.data?.user
+        if (updated) {
+          localStorage.setItem('user', JSON.stringify(updated))
+        }
         window.dispatchEvent(new Event('userStateChange'))
-        setStep(4)
-      router.push('/feed')
-    } catch (err) {
-      setError(err.response?.data?.message || 'Could not save your topics. Please try again.')
+        router.replace('/feed')
+      } catch (err) {
+        setError(err.response?.data?.message || 'Could not save your topics. Please try again.')
       } finally {
         setLoading(false)
       }
@@ -374,7 +377,7 @@ export function Signup({ initialMode = 'signup' }) {
       setOtpTimer(60)
       setSuccessMsg(`A 6-digit verification code was sent to ${form.email.trim()}.`)
       setStep(3)
-      router.push(" /feed\)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch (err) {
       setError(err.response?.data?.message || 'Could not send verification email. Please check your email address.')
     } finally {
@@ -441,9 +444,7 @@ export function Signup({ initialMode = 'signup' }) {
       localStorage.setItem('token', res.data.token)
       localStorage.setItem('user', JSON.stringify(res.data.user))
       window.dispatchEvent(new Event('userStateChange'))
-      setAuthenticatedUser(res.data.user)
-      setStep(4)
-      router.push(" /feed\)
+      router.replace('/feed')
     } catch (err) {
       setError(err.response?.data?.message || 'Verification failed. Check the 6-digit code and try again.')
     } finally {
@@ -467,26 +468,12 @@ export function Signup({ initialMode = 'signup' }) {
       localStorage.setItem('token', res.data.token)
       localStorage.setItem('user', JSON.stringify(res.data.user))
       window.dispatchEvent(new Event('userStateChange'))
-      setAuthenticatedUser(res.data.user)
-      setStep(4)
-      router.push(" /feed\)
+      router.replace('/feed')
     } catch (err) {
       setError(err.response?.data?.message || 'Invalid credentials. You must sign up before logging in.')
     } finally {
       setLoading(false)
     }
-  }
-
-  const handleLogout = () => {
-    localStorage.removeItem('token')
-    localStorage.removeItem('user')
-    window.dispatchEvent(new Event('userStateChange'))
-    setAuthenticatedUser(null)
-    setIsGoogleNewUser(false)
-    setLoginData({ email: '', password: '' })
-    setError('')
-    setSuccessMsg('')
-    setStep(1)
   }
 
   const roleNameLabel = selectedRole === 'Organisation' ? 'Organisation Name' : 'Full Legal Name'
@@ -900,12 +887,11 @@ export function Signup({ initialMode = 'signup' }) {
                           localStorage.setItem('token', res.data.token)
                           localStorage.setItem('user', JSON.stringify(res.data.user))
                           window.dispatchEvent(new Event('userStateChange'))
-                          setAuthenticatedUser(res.data.user)
                           if (res.data.isNewUser) {
                             setIsGoogleNewUser(true)
                             setStep(2)
                           } else {
-                            setStep(4)
+                            router.replace('/feed')
                           }
                         } catch (err) {
                           setError(err.response?.data?.message || 'Google sign-in failed.')
@@ -1007,12 +993,11 @@ export function Signup({ initialMode = 'signup' }) {
                           localStorage.setItem('token', res.data.token)
                           localStorage.setItem('user', JSON.stringify(res.data.user))
                           window.dispatchEvent(new Event('userStateChange'))
-                          setAuthenticatedUser(res.data.user)
                           if (res.data.isNewUser) {
                             setIsGoogleNewUser(true)
                             setStep(2)
                           } else {
-                            setStep(4)
+                            router.replace('/feed')
                           }
                         } catch (err) {
                           setError(err.response?.data?.message || 'Google login failed.')
@@ -1250,135 +1235,11 @@ export function Signup({ initialMode = 'signup' }) {
           </section>
         )}
 
-        {/* STEP 4: AUTHENTICATED SCHOLAR SESSION CONFIRMED */}
-        {step === 4 && authenticatedUser && (
-          <section
-            id="authenticatedScreen"
-            className="min-h-screen flex flex-col justify-between px-6 sm:px-8 py-8"
-            style={{ backgroundColor: '#FAF8F5' }}
-          >
-            <div>
-              <div className="flex flex-col items-center text-center pt-2 pb-6">
-                <div className="mb-3.5">
-                  <ScholarCrest size={64} />
-                </div>
-                <span
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-extrabold mb-3"
-                  style={{
-                    backgroundColor: '#E6F3F2',
-                    color: '#0B5858',
-                    border: '1px solid #B8DFDC',
-                  }}
-                >
-                  <FiShield size={13} />
-                  <span>Authenticated &amp; Verified Account</span>
-                </span>
-                <h2 className="text-2xl font-extrabold tracking-tight brand-font" style={{ color: '#0F1E36' }}>
-                  {authenticatedUser.name}
-                </h2>
-                <p className="text-sm font-medium mt-1" style={{ color: '#64748B' }}>
-                  @{authenticatedUser.username} Â· {authenticatedUser.email}
-                </p>
-              </div>
-
-              <div
-                className="rounded-2xl p-5 space-y-3"
-                style={{ backgroundColor: '#F1EDE4', border: '1px solid #E2DCD0' }}
-              >
-                <div className="flex items-center justify-between text-sm">
-                  <span style={{ color: '#64748B' }} className="font-semibold">Account Type</span>
-                  <span style={{ color: '#0F1E36' }} className="font-bold">
-                    {authenticatedUser.status || authenticatedUser.level || 'Student'}
-                  </span>
-                </div>
-                {authenticatedUser.school && (
-                  <div className="flex items-center justify-between text-sm">
-                    <span style={{ color: '#64748B' }} className="font-semibold">Institution / Org</span>
-                    <span style={{ color: '#0F1E36' }} className="font-bold text-right">
-                      {authenticatedUser.school}
-                    </span>
-                  </div>
-                )}
-                {authenticatedUser.course && (
-                  <div className="flex items-center justify-between text-sm">
-                    <span style={{ color: '#64748B' }} className="font-semibold">Field / Sector</span>
-                    <span style={{ color: '#0F1E36' }} className="font-bold text-right">
-                      {authenticatedUser.course}
-                    </span>
-                  </div>
-                )}
-                <div className="flex items-center justify-between text-sm">
-                  <span style={{ color: '#64748B' }} className="font-semibold">ScholarCoins</span>
-                  <span
-                    className="px-2.5 py-0.5 rounded-full text-xs font-extrabold"
-                    style={{ backgroundColor: '#FDF4E3', color: '#9A6715', border: '1px solid #F3DCAA' }}
-                  >
-                    {authenticatedUser.coins ?? 50} Coins
-                  </span>
-                </div>
-              </div>
-
-              {Array.isArray(authenticatedUser.interests) && authenticatedUser.interests.length > 0 && (
-                <div className="mt-5">
-                  <p className="text-sm font-bold mb-2.5" style={{ color: '#334155' }}>
-                    Selected Topics
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {authenticatedUser.interests.map(topic => (
-                      <span
-                        key={topic}
-                        className="px-3 py-1.5 rounded-full text-xs font-bold"
-                        style={{
-                          backgroundColor: '#E6F3F2',
-                          color: '#0B5858',
-                          border: '1px solid #B8DFDC',
-                        }}
-                      >
-                        {topic}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <div
-                className="mt-6 rounded-2xl p-4 text-sm leading-relaxed"
-                style={{ backgroundColor: '#FAF8F5', border: '1px solid #E2DCD0', color: '#334155' }}
-              >
-                Your account is verified and stored in the database. The redesigned feed and workspace screens are being built next, so your session stays safely anchored here for now.
-              </div>
-            </div>
-
-            <div className="space-y-3 pt-6">
-              <Link
-                href="/"
-                className="w-full py-3.5 rounded-xl font-bold text-base transition flex items-center justify-center gap-2"
-                style={{ backgroundColor: '#0F1E36', color: '#FFFFFF' }}
-              >
-                <FiHome size={16} />
-                <span>Back to Landing Page</span>
-              </Link>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="w-full py-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer"
-                style={{
-                  backgroundColor: '#FAF8F5',
-                  border: '1px solid #E2DCD0',
-                  color: '#C25934',
-                }}
-              >
-                <FiLogOut size={15} />
-                <span>Sign Out</span>
-              </button>
-            </div>
-          </section>
-        )}
-
       </div>
     </div>
   )
 }
 
 export default Signup
+
 

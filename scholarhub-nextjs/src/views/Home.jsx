@@ -967,17 +967,17 @@ function Home() {
                             placeholder="Search posts..."
                             value={searchQuery}
                             onChange={e => setSearchQuery(e.target.value)}
-                            className="w-full pl-8 pr-3 py-2 #FAF8F5 border border-gray-200 rounded-xl text-xs md:text-sm focus:outline-none focus:border-primary transition"
+                            className="w-full pl-8 pr-3 py-2 bg-[#FAF8F5] border border-gray-200 rounded-xl text-xs md:text-sm focus:outline-none focus:border-primary transition"
                         />
                     </div>
 
-                    <button onClick={onRefresh} className="p-2 #FAF8F5 border border-gray-200 rounded-xl hover:border-primary transition flex-shrink-0">
+                    <button onClick={onRefresh} className="p-2 bg-[#FAF8F5] border border-gray-200 rounded-xl hover:border-primary transition flex-shrink-0">
                         <FiRefreshCw size={15} className={`text-dark ${refreshing ? 'animate-spin' : ''}`} />
                     </button>
 
                     <div className="relative flex-shrink-0" ref={notifRef}>
                         <button onClick={handleBellClick}
-                            className="relative p-2 #FAF8F5 border border-gray-200 rounded-xl hover:border-primary transition">
+                            className="relative p-2 bg-[#FAF8F5] border border-gray-200 rounded-xl hover:border-primary transition">
                             <FiBell size={15} className="text-dark" />
                             {unreadCount > 0 && (
                                 <span className="absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full text-white text-xs flex items-center justify-center font-bold">
@@ -992,7 +992,7 @@ function Home() {
                                     animate={{ opacity: 1, y: 0, scale: 1 }}
                                     exit={{ opacity: 0, y: -8, scale: 0.95 }}
                                     transition={{ duration: 0.15 }}
-                                    className="absolute right-0 top-12 w-72 md:w-80 #FAF8F5 border border-gray-100 rounded-2xl shadow-xl z-50 overflow-hidden">
+                                    className="absolute right-0 top-12 w-72 md:w-80 bg-[#FAF8F5] border border-gray-100 rounded-2xl shadow-xl z-50 overflow-hidden">
                                     <div className="px-4 py-3 border-b border-gray-50">
                                         <p className="font-bold text-dark text-sm">Notifications</p>
                                     </div>
@@ -1057,16 +1057,14 @@ function Home() {
 
                     <div className="flex items-center gap-1 mb-4 border-b border-gray-100 pb-2 overflow-x-auto">
                         <button onClick={() => { setActiveTab('for_you'); setActiveCommunity(null); setPage(1) }}
-                            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition whitespace-nowrap flex-shrink-0 ${activeTab === 'for_you' ? 'bg-[#0F1E36] text-white' : 'text-[#64748B] hover:bg-[#FAF8F5]'`}>
+                            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition whitespace-nowrap flex-shrink-0 ${activeTab === 'for_you' ? 'bg-[#0F1E36] text-white' : 'text-[#64748B] hover:bg-[#FAF8F5]'}`}>
                             For you
                         </button>
-                        <button onClick={() => { setActiveTab('following'); setActiveCommunity(null); setPage(1) }}
-                            className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition whitespace-nowrap flex-shrink-0 ${activeTab === 'following' ? 'bg-primary text-white' : 'text-[#64748B] hover:bg-[#FAF8F5]'`}>
+                        <button className={"px-3 py-1.5 text-xs font-semibold rounded-lg transition whitespace-nowrap flex-shrink-0 " + (activeTab === 'following' ? 'bg-[#0F1E36] text-white' : 'text-[#64748B] hover:bg-[#FAF8F5]')} onClick={() => { setActiveTab('following'); setActiveCommunity(null); setPage(1) }}>
                             Following
                         </button>
-                        <button onClick={() => { setActiveTab('clips'); setActiveCommunity(null); }}
-                            className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition whitespace-nowrap flex-shrink-0 flex items-center gap-1.5 ${activeTab === 'clips' ? 'bg-gradient-to-r from-amber-500 via-primary to-emerald-500 text-white shadow-md' : 'text-dark font-bold hover:bg-gray-100'}`}>
-                            <span><FiVideo size={12} className="mr-1" /> Clips</span>
+                        <button className={"px-3.5 py-1.5 text-xs font-bold rounded-lg transition whitespace-nowrap flex-shrink-0 flex items-center gap-1.5 " + (activeTab === 'clips' ? 'bg-gradient-to-r from-amber-500 via-primary to-emerald-500 text-white shadow-md' : 'text-dark font-bold hover:bg-gray-100')} onClick={() => { setActiveTab('clips'); setActiveCommunity(null); }}>
+                            <span className="inline-flex items-center gap-1"><FiVideo size={12} /> Clips</span>
                         </button>
                         {userCommunities.filter(c => c.type !== 'general' && c.type !== 'department').map(c => {
                             const cId = c.id || c._id
@@ -1074,14 +1072,14 @@ function Home() {
                             return (
                                 <button key={cId}
                                     onClick={() => { setActiveCommunity(c); setActiveTab('community'); setPage(1) }}
-                                    className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition whitespace-nowrap flex-shrink-0 ${isActive ? 'bg-[#0F1E36] text-white' : 'text-[#64748B] hover:bg-[#FAF8F5]'}`}>
+                                    className={"px-3 py-1.5 text-xs font-semibold rounded-lg transition whitespace-nowrap flex-shrink-0 " + (isActive ? 'bg-[#0F1E36] text-white' : 'text-[#64748B] hover:bg-[#FAF8F5]')}>
                                     {c.name}
                                 </button>
                             )
                         })}
                         {categoryTabs.map(cat => (
                             <button key={cat} onClick={() => { setActiveTab('category'); setActiveCommunity(null); setPage(1) }}
-                                className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition whitespace-nowrap flex-shrink-0 items-center gap-1 ${activeTab === 'category' ? 'bg-[#0F1E36] text-white' : 'text-[#64748B] hover:bg-[#FAF8F5]'}`}>
+                                className={"px-3 py-1.5 text-xs font-semibold rounded-lg transition whitespace-nowrap flex-shrink-0 items-center gap-1 " + (activeTab === 'category' ? 'bg-[#0F1E36] text-white' : 'text-[#64748B] hover:bg-[#FAF8F5]')}>
                                 {cat}
                                 <span onClick={(e) => { e.stopPropagation(); const next = categoryTabs.filter(c => c !== cat); setCategoryTabs(next); if (activeTab === 'category') setActiveTab(next.length > 0 ? 'category' : 'for_you') }}
                                     className="ml-1 hover:text-red-400">×</span>
@@ -1108,7 +1106,7 @@ function Home() {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: -4, scale: 0.95 }}
                             transition={{ duration: 0.12 }}
-                            className="fixed z-50 #FAF8F5 border border-gray-100 rounded-xl shadow-xl overflow-hidden"
+                            className="fixed z-50 bg-[#FAF8F5] border border-gray-100 rounded-xl shadow-xl overflow-hidden"
                             style={{ left: topicsPos.left, top: topicsPos.top, minWidth: 160 }}>
                             {categories.map(cat => (
                                 <button key={cat} onClick={() => {
@@ -1118,7 +1116,7 @@ function Home() {
                                     }
                                     setShowTopics(false)
                                 }}
-                                    className={`w-full text-left px-3 py-2 text-xs font-semibold transition ${categoryTabs.includes(cat) ? 'text-primary bg-primary/5' : 'text-gray-600 hover:bg-gray-50'}`}>
+                                    className={"w-full text-left px-3 py-2 text-xs font-semibold transition " + (categoryTabs.includes(cat) ? 'text-primary bg-primary/5' : 'text-gray-600 hover:bg-gray-50')}>
                                     {cat}
                                     {categoryTabs.includes(cat) && <FiCheck size={14} className="float-right text-primary" />}
                                 </button>
@@ -1132,7 +1130,7 @@ function Home() {
                             <ClipsFeed />
                         ) : loading ? (
                             [1, 2, 3].map(i => (
-                                <div key={i} className="#FAF8F5 rounded-2xl p-4 border border-gray-100 animate-pulse">
+                                <div key={i} className="bg-[#FAF8F5] rounded-2xl p-4 border border-gray-100 animate-pulse">
                                     <div className="flex gap-3 mb-3">
                                         <div className="w-9 h-9 bg-gray-200 rounded-xl flex-shrink-0" />
                                         <div className="flex-1">
@@ -1149,7 +1147,7 @@ function Home() {
                             activeTab === 'following' ? (
                                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                                     className="text-center py-12 text-gray-400">
-                                    <FiUsers size={36} className="mb-3" />
+                                    <FiUsers size={36} className="mx-auto mb-3" />
                                     <p className="text-base font-semibold mb-1">Follow people to see their posts</p>
                                     <p className="text-sm mb-6">When you follow someone, their posts will show up here.</p>
                                     {leaderboard.length > 0 && (
@@ -1159,7 +1157,7 @@ function Home() {
                                                 {leaderboard.slice(0, 5).map(s => (
                                                     <div key={s._id}
                                                         onClick={() => s._id && router.push(`/profile/${s._id}`)}
-                                                        className="flex items-center gap-3 #FAF8F5 rounded-xl p-3 border border-gray-100 cursor-pointer hover:border-primary/30 transition text-left">
+                                                        className="flex items-center gap-3 bg-[#FAF8F5] rounded-xl p-3 border border-gray-100 cursor-pointer hover:border-primary/30 transition text-left">
                                                         <div className="w-8 h-8 bg-primary/10 rounded-xl flex items-center justify-center text-primary text-xs font-bold flex-shrink-0">
                                                             {s.name?.charAt(0) || 'S'}
                                                         </div>
@@ -1182,14 +1180,14 @@ function Home() {
                             ) : activeTab === 'community' && activeCommunity ? (
                                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                                     className="text-center py-16 text-gray-400">
-                                    <FiHome size={36} className="mb-3" />
+                                    <FiHome size={36} className="mx-auto mb-3" />
                                     <p className="text-base font-semibold mb-1">No posts in {activeCommunity.name}</p>
                                     <p className="text-sm">Be the first to share something in this community!</p>
                                 </motion.div>
                             ) : (
                                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                                     className="text-center py-16 text-gray-400">
-                                    <FiInbox size={36} className="mb-3" />
+                                    <FiInbox size={36} className="mx-auto mb-3" />
                                     <p className="text-base font-semibold mb-1">No posts found</p>
                                     <p className="text-sm">{searchQuery ? 'Try a different search term' : 'No posts yet, be the first to create one!'}</p>
                                 </motion.div>
@@ -1198,7 +1196,7 @@ function Home() {
                             <>
                                 {/* INSTAGRAM-STYLE AI LESSON STORIES (MODERN & SCHOLARHUB BRANDED) */}
                                 {uniqueAiStories.length > 0 ? (
-                                    <div key="ai-stories-bar" className="mb-4 #FAF8F5 dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800/80 rounded-2xl p-3 sm:p-4 shadow-2xs overflow-hidden">
+                                    <div key="ai-stories-bar" className="mb-4 bg-[#FAF8F5] dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800/80 rounded-2xl p-3 sm:p-4 shadow-2xs overflow-hidden">
                                         <div className="flex items-center justify-between mb-2.5 px-0.5">
                                             <div className="flex items-center gap-1.5">
                                                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -1274,7 +1272,7 @@ function Home() {
                                 {/* STUDENT ORIGINAL POSTS FEED */}
                                 <AnimatePresence>
                                     {studentPosts.length === 0 ? (
-                                        <motion.div key="empty-student-posts" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-10 #FAF8F5 rounded-2xl border border-gray-100 p-6">
+                                        <motion.div key="empty-student-posts" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-10 bg-[#FAF8F5] rounded-2xl border border-gray-100 p-6">
                                             <p className="text-sm font-semibold text-dark">No student posts yet</p>
                                             <p className="text-xs text-gray-400 mt-1">Be the first student to share your thoughts or questions!</p>
                                         </motion.div>
@@ -1285,7 +1283,7 @@ function Home() {
                                             initial={{ opacity: 0, y: 20 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             transition={{ delay: i * 0.05 }}
-                                            className="#FAF8F5 rounded-2xl p-3.5 sm:p-5 border border-gray-100 hover:border-primary/30 hover:shadow-md transition-all duration-300">
+                                            className="bg-[#FAF8F5] rounded-2xl p-3.5 sm:p-5 border border-gray-100 hover:border-primary/30 hover:shadow-md transition-all duration-300">
 
                                         <div className="flex items-start gap-2 mb-3">
                                             <div
@@ -1346,7 +1344,7 @@ function Home() {
                                         </h3>
                                         {post.citationSource && (
                                             <p className="text-[11px] text-gray-500 dark:text-gray-400 italic mb-1.5 flex items-center gap-1">
-                                                <span className="font-semibold not-italic text-gray-700 dark:text-gray-300"><FiBookOpen size={12} className="mr-1" /> Citation:</span>
+                                                <span className="font-semibold not-italic text-gray-700 dark:text-gray-300 inline-flex items-center gap-1"><FiBookOpen size={12} /> Citation:</span>
                                                 <span>{post.citationSource}</span>
                                             </p>
                                         )}
@@ -1369,7 +1367,7 @@ function Home() {
                                              </div>
                                          )}
                                          {post.image && (
-                                             <img src={post.image} alt="" className="w-full max-h-[520px] object-contain rounded-xl mb-3 bg-black/5 dark:#FAF8F5/5 border border-gray-100 dark:border-slate-800/50"
+                                             <img src={post.image} alt="" className="w-full max-h-[520px] object-contain rounded-xl mb-3 bg-black/5 dark:bg-[#FAF8F5]/5 border border-gray-100 dark:border-slate-800/50"
                                                  onError={e => { e.target.style.display = 'none' }} />
                                          )}
                                          {post.video && (
@@ -1421,10 +1419,10 @@ function Home() {
                         <input type="text" placeholder="Search"
                             value={searchQuery}
                             onChange={e => setSearchQuery(e.target.value)}
-                            className="w-full pl-9 pr-3 py-2.5 bg-gray-100 border border-transparent rounded-xl text-sm focus:outline-none focus:border-primary focus:#FAF8F5 transition" />
+                            className="w-full pl-9 pr-3 py-2.5 bg-gray-100 border border-transparent rounded-xl text-sm focus:outline-none focus:border-primary focus:bg-[#FAF8F5] transition" />
                     </div>
 
-                    <div className="#FAF8F5 rounded-2xl border border-gray-100 overflow-hidden">
+                    <div className="bg-[#FAF8F5] rounded-2xl border border-gray-100 overflow-hidden">
                         <h3 className="font-bold text-dark text-sm px-4 pt-4 pb-3">What's happening</h3>
                         <div className="divide-y divide-gray-50">
                             {feedCategories.slice(0, 6).map((cat, i) => (
@@ -1444,7 +1442,7 @@ function Home() {
                     </div>
 
                     {leaderboard.length > 0 && (
-                        <div className="#FAF8F5 rounded-2xl border border-gray-100 overflow-hidden">
+                        <div className="bg-[#FAF8F5] rounded-2xl border border-gray-100 overflow-hidden">
                             <h3 className="font-bold text-dark text-sm px-4 pt-4 pb-3">Who to follow</h3>
                             <div className="divide-y divide-gray-50">
                                 {leaderboard.slice(0, 3).map(s => (
@@ -1475,7 +1473,7 @@ function Home() {
                     )}
 
                     {userCommunities.length > 0 && (
-                        <div className="#FAF8F5 rounded-2xl border border-gray-100 overflow-hidden">
+                        <div className="bg-[#FAF8F5] rounded-2xl border border-gray-100 overflow-hidden">
                             <h3 className="font-bold text-dark text-sm px-4 pt-4 pb-3">My Communities</h3>
                             <div className="divide-y divide-gray-50">
                                 {userCommunities.slice(0, 4).map(c => (
@@ -1513,7 +1511,7 @@ function Home() {
                             exit={{ opacity: 0, scale: 0.9, y: 20 }}
                             transition={{ duration: 0.2 }}
                             onClick={e => e.stopPropagation()}
-                            className="#FAF8F5 rounded-2xl p-5 md:p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
+                            className="bg-[#FAF8F5] rounded-2xl p-5 md:p-6 w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
                             <div className="flex items-center justify-between mb-5">
                                 <h2 className="text-lg font-extrabold text-dark">Create Post</h2>
                                 <button onClick={() => setShowCreatePost(false)} className="text-gray-400 hover:text-dark text-xl leading-none"><FiX size={16} /></button>
@@ -1521,10 +1519,10 @@ function Home() {
                             <div className="space-y-3">
                                 <input type="text" placeholder="Post title"
                                     value={newPost.title} onChange={e => setNewPost({ ...newPost, title: e.target.value })}
-                                    className="w-full px-4 py-2.5 #FAF8F5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-primary transition text-dark" />
+                                    className="w-full px-4 py-2.5 bg-[#FAF8F5] border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-primary transition text-dark" />
                                 <textarea placeholder="Share your thoughts, study tips, campus updates..."
                                             value={newPost.content} onChange={e => setNewPost({ ...newPost, content: e.target.value })}
-                                    className="w-full px-4 py-2.5 #FAF8F5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-primary transition min-h-[120px] resize-none text-dark" />
+                                    className="w-full px-4 py-2.5 bg-[#FAF8F5] border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-primary transition min-h-[120px] resize-none text-dark" />
                                 <div className="flex justify-end items-center text-[11px] text-gray-400 px-1">
                                     <span className={
                                         (getUserTier(user) === 'free' && (newPost.content.trim() ? newPost.content.trim().split(/\s+/).length : 0) > 80) ||
@@ -1637,7 +1635,7 @@ function Home() {
                             exit={{ opacity: 0, scale: 0.92, y: 16 }}
                             transition={{ type: "spring", stiffness: 350, damping: 25 }}
                             onClick={e => e.stopPropagation()}
-                            className="w-full max-w-lg max-h-[88vh] flex flex-col #FAF8F5 dark:bg-zinc-900 rounded-3xl shadow-2xl border border-gray-100 dark:border-zinc-800 overflow-hidden"
+                            className="w-full max-w-lg max-h-[88vh] flex flex-col bg-[#FAF8F5] dark:bg-zinc-900 rounded-3xl shadow-2xl border border-gray-100 dark:border-zinc-800 overflow-hidden"
                         >
                             {/* Sticky Modal Header with Instagram-Style Segmented Story Bars */}
                             {(() => {
@@ -1742,7 +1740,7 @@ function Home() {
                                                                 e.stopPropagation()
                                                                 if (activeLessonIndex > 0) setSelectedStoryPost(categoryLessons[activeLessonIndex - 1])
                                                             }}
-                                                            className="w-7 h-7 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-primary hover:#FAF8F5 dark:hover:bg-zinc-700 disabled:opacity-20 disabled:hover:bg-transparent transition cursor-pointer"
+                                                            className="w-7 h-7 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-primary hover:bg-[#FAF8F5] dark:hover:bg-zinc-700 disabled:opacity-20 disabled:hover:bg-transparent transition cursor-pointer"
                                                             aria-label="Previous Lesson"
                                                         >
                                                             <FiChevronLeft size={15} />
@@ -1753,7 +1751,7 @@ function Home() {
                                                                 e.stopPropagation()
                                                                 if (activeLessonIndex < categoryLessons.length - 1) setSelectedStoryPost(categoryLessons[activeLessonIndex + 1])
                                                             }}
-                                                            className="w-7 h-7 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-primary hover:#FAF8F5 dark:hover:bg-zinc-700 disabled:opacity-20 disabled:hover:bg-transparent transition cursor-pointer"
+                                                            className="w-7 h-7 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-primary hover:bg-[#FAF8F5] dark:hover:bg-zinc-700 disabled:opacity-20 disabled:hover:bg-transparent transition cursor-pointer"
                                                             aria-label="Next Lesson"
                                                         >
                                                             <FiChevronRight size={15} />
